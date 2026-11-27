@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 
-import { MORNING_SKATE_LIVE } from '@/content/morningSkate';
+import { MORNING_SKATE_LIVE, MORNING_SKATE_IN_NAV } from '@/content/morningSkate';
 
 const allLinks = [
   { href: '/', label: 'Home' },
@@ -12,7 +12,7 @@ const allLinks = [
   { href: '/news', label: 'Latest News' },
   { href: '/contact', label: 'Contact' },
 ];
-const links = allLinks.filter((l) => MORNING_SKATE_LIVE || l.href !== '/morning-skate');
+const links = allLinks.filter((l) => (MORNING_SKATE_LIVE && MORNING_SKATE_IN_NAV) || l.href !== '/morning-skate');
 
 export default function Footer() {
   return (

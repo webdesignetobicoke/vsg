@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { MORNING_SKATE_PRICE_CAD, morningSkateBlocks } from '@/content/morningSkate';
+import { morningSkatePrograms, morningSkateBlocks } from '@/content/morningSkate';
 import MorningSkatePayment from '@/components/MorningSkatePayment';
 
 const initial = {
@@ -15,6 +15,7 @@ const initial = {
   emergencyName: '',
   emergencyPhone: '',
   medical: '',
+  programId: '',
   blockId: '',
   waiver: false,
 };
@@ -27,7 +28,14 @@ export default function MorningSkateRegistration({ fontClassName }: { fontClassN
   const [step, setStep] = useState<'details' | 'payment'>('details');
 
   const set = (key: keyof typeof initial) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
-    setForm((f) => ({ ...f, [key]: e.target.type === 'checkbox' ? (e.target as HTMLInputElement).checked : e.target.value }));
+    setForm((f) => ({
+      ...f,
+      [key]: e.target.type === 'checkbox' ? (e.target as HTMLInputElement).checked : e.target.value,
+      ...(key === 'programId' ? { blockId: '' } : {}),
+    }));
+
+  const program = morningSkatePrograms.find((p) => p.id === form.programId);
+  const programBlocks = morningSkateBlocks.filter((b) => b.program === form.programId);
 
   function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -71,6 +79,18 @@ export default function MorningSkateRegistration({ fontClassName }: { fontClassN
     <div className="bg-navy-dark border border-orange/30 shadow-2xl p-6 sm:p-10">
     {steps}
     <form onSubmit={onSubmit} className="space-y-6">
+      <label className="block">
+        {label('Age group')}
+        <select className={inputCls} required value={form.programId} onChange={set('programId')}>
+          <option value="" className="text-navy">Select an age group…</option>
+          {morningSkatePrograms.map((p) => (
+            <option key={p.id} value={p.id} className="text-navy">
+              {p.ageGroup} – {p.sessions} sessions · {p.trainingDays} · {p.sessionTime} · ${p.priceCad.toFixed(2)}
+            </option>
+          ))}
+        </select>
+      </label>
+
       <fieldset className="grid sm:grid-cols-2 gap-5">
         <legend className={`${fontClassName} font-bold uppercase tracking-wide text-lg mb-4`}>Player</legend>
         <label className="sm:col-span-2">
@@ -124,12 +144,12 @@ export default function MorningSkateRegistration({ fontClassName }: { fontClassN
         </label>
       </fieldset>
 
-      {morningSkateBlocks.length > 0 && (
+      {programBlocks.length > 0 && (
         <label className="block">
           {label('Select a block')}
           <select className={inputCls} required value={form.blockId} onChange={set('blockId')}>
             <option value="" className="text-navy">Choose a block…</option>
-            {morningSkateBlocks.map((b) => (
+            {programBlocks.map((b) => (
               <option key={b.id} value={b.id} disabled={b.full} className="text-navy">
                 {b.label}
                 {b.full ? ' – Full' : ''}
@@ -149,7 +169,13 @@ export default function MorningSkateRegistration({ fontClassName }: { fontClassN
       <div className="border border-white/10 bg-white/[0.03] p-5 flex items-center justify-between">
         <span className={`${fontClassName} uppercase tracking-[0.2em] text-white/70 text-sm`}>Program investment</span>
         <span className={`${fontClassName} font-bold text-2xl`}>
-          <span className="text-orange">${MORNING_SKATE_PRICE_CAD.toFixed(2)}</span> <span className="text-base">CAD per block</span>
+          {program ? (
+            <>
+              <span className="text-orange">${program.priceCad.toFixed(2)}</span> <span className="text-base">CAD per block</span>
+            </>
+          ) : (
+            <span className="text-base text-white/50">Select an age group</span>
+          )}
         </span>
       </div>
 

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { MORNING_SKATE_LIVE, MORNING_SKATE_PRICE_CAD, morningSkateBlocks } from '@/content/morningSkate';
+import { MORNING_SKATE_LIVE, morningSkatePrograms, morningSkateBlocks } from '@/content/morningSkate';
 
 // Creates a Stripe PaymentIntent for one Morning Skate block; the card form on the page confirms it.
 // Setup: STRIPE_SECRET_KEY (server) and NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY (browser) in the environment.
@@ -14,8 +14,12 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Please complete all required fields.' }, { status: 400 });
   }
 
-  const block = morningSkateBlocks.find((b) => b.id === body.blockId);
-  if (morningSkateBlocks.length > 0 && (!block || block.full)) {
+  // Price is decided here on the server from the chosen program – never trusted from the browser.
+  const program = morningSkatePrograms.find((p) => p.id === body.programId);
+  if (!program) return NextResponse.json({ error: 'Please select an age group.' }, { status: 400 });
+
+  const block = morningSkateBlocks.find((b) => b.id === body.blockId && b.program === program.id);
+  if (morningSkateBlocks.some((b) => b.program === program.id) && (!block || block.full)) {
     return NextResponse.json({ error: 'Please select an available block.' }, { status: 400 });
   }
 
@@ -25,10 +29,10 @@ export async function POST(request: NextRequest) {
   }
 
   const params = new URLSearchParams({
-    amount: String(Math.round(MORNING_SKATE_PRICE_CAD * 100)),
+    amount: String(Math.round(program.priceCad * 100)),
     currency: 'cad',
     receipt_email: body.email,
-    description: `Morning Skate Hockey${block ? ` – ${block.label}` : ''}`,
+    description: `Morning Skate Hockey ${program.ageGroup}${block ? ` – ${block.label}` : ''}`,
     'automatic_payment_methods[enabled]': 'true',
   });
   const meta: Record<string, string> = {
@@ -41,6 +45,7 @@ export async function POST(request: NextRequest) {
     emergency_name: body.emergencyName,
     emergency_phone: body.emergencyPhone,
     medical: body.medical,
+    age_group: program.ageGroup,
     block: block?.label ?? '',
     waiver_accepted: 'true',
   };

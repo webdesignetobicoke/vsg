@@ -3,18 +3,18 @@
 import { useEffect, useState } from 'react';
 import { loadStripe } from '@stripe/stripe-js';
 import { Elements, PaymentElement, useElements, useStripe } from '@stripe/react-stripe-js';
-import { MORNING_SKATE_PRICE_CAD, morningSkateBlocks } from '@/content/morningSkate';
+import { morningSkatePrograms, morningSkateBlocks } from '@/content/morningSkate';
 
 const publishableKey = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY;
 const stripePromise = publishableKey ? loadStripe(publishableKey) : null;
 
 interface Props {
   fontClassName: string;
-  details: { playerName: string; email: string; blockId: string } & Record<string, unknown>;
+  details: { playerName: string; email: string; programId: string; blockId: string } & Record<string, unknown>;
   onBack: () => void;
 }
 
-function PayButton() {
+function PayButton({ price }: { price: string }) {
   const stripe = useStripe();
   const elements = useElements();
   const [busy, setBusy] = useState(false);
@@ -27,7 +27,7 @@ function PayButton() {
     setError('');
     const { error } = await stripe.confirmPayment({
       elements,
-      confirmParams: { return_url: `${window.location.origin}/morning-skate?registered=1#register` },
+      confirmParams: { return_url: `${window.location.origin}/morning-skate/thank-you` },
     });
     // Only reached if the payment failed – on success Stripe redirects to return_url
     setError(error.message || 'Payment failed. Please try again.');
@@ -43,7 +43,7 @@ function PayButton() {
         </p>
       )}
       <button type="submit" disabled={!stripe || busy} className="btn-primary w-full py-4 text-sm disabled:opacity-60">
-        {busy ? 'Processing…' : `Pay $${MORNING_SKATE_PRICE_CAD.toFixed(2)} CAD`}
+        {busy ? 'Processing…' : `Pay $${price} CAD`}
       </button>
     </form>
   );
@@ -52,7 +52,8 @@ function PayButton() {
 export default function MorningSkatePayment({ fontClassName, details, onBack }: Props) {
   const [clientSecret, setClientSecret] = useState('');
   const [error, setError] = useState('');
-  const price = MORNING_SKATE_PRICE_CAD.toFixed(2);
+  const program = morningSkatePrograms.find((p) => p.id === details.programId);
+  const price = (program?.priceCad ?? 0).toFixed(2);
   const block = morningSkateBlocks.find((b) => b.id === details.blockId);
 
   useEffect(() => {
@@ -83,7 +84,7 @@ export default function MorningSkatePayment({ fontClassName, details, onBack }: 
         <dl className="px-6 py-4 space-y-3 text-sm">
           <div className="flex justify-between gap-4">
             <dt className="text-white/70">Program</dt>
-            <dd className="text-right">Morning Skate Hockey – 1 block (6 sessions)</dd>
+            <dd className="text-right">Morning Skate Hockey {program?.ageGroup} – 1 block ({program?.sessions} sessions)</dd>
           </div>
           {block && (
             <div className="flex justify-between gap-4">
@@ -122,7 +123,7 @@ export default function MorningSkatePayment({ fontClassName, details, onBack }: 
               },
             }}
           >
-            <PayButton />
+            <PayButton price={price} />
           </Elements>
         ) : stripePromise && !error ? (
           <p className="text-white/60 text-sm">Loading secure payment form…</p>

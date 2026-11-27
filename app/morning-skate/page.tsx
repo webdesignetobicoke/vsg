@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { Kanit, Rajdhani, Red_Hat_Display } from 'next/font/google';
 import { notFound } from 'next/navigation';
-import { MORNING_SKATE_LIVE, MORNING_SKATE_PRICE_CAD, pillars, programFacts } from '@/content/morningSkate';
+import { MORNING_SKATE_LIVE, morningSkatePrograms, sharedFacts, location } from '@/content/morningSkate';
 import MorningSkateRegistration from '@/components/MorningSkateRegistration';
 
 const kanit = Kanit({ subsets: ['latin'], weight: ['800', '900'], style: 'italic', display: 'swap' });
@@ -24,12 +24,11 @@ const silverText = gradientText('#FFFFFF 0%, #E6E7EA 45%, #9EA1A9 100%');
 export const metadata: Metadata = {
   title: 'Morning Skate Hockey | Villani Sports Group',
   description:
-    'Morning Skate is an early-morning, high-tempo hockey development program for competitive minor hockey players. Six sessions, six development pillars.',
+    'Morning Skate is an early-morning, high-tempo hockey development program for competitive U10–U13 minor hockey players at Canlan Etobicoke.',
 };
 
 export default function MorningSkatePage({ searchParams }: { searchParams: { registered?: string; cancelled?: string } }) {
   if (!MORNING_SKATE_LIVE) notFound();
-  const price = MORNING_SKATE_PRICE_CAD.toFixed(2);
 
   return (
     <div className={`${redHat.className} bg-navy-dark text-white`}>
@@ -80,53 +79,57 @@ export default function MorningSkatePage({ searchParams }: { searchParams: { reg
         </div>
       </section>
 
-      {/* TRAINING METHODOLOGY */}
-      <section className="py-24 bg-navy">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className={`${kanit.className} uppercase leading-[0.95] text-4xl md:text-6xl`}>
-            <span className="block" style={silverText}>Six sessions.</span>
-            <span className="block" style={orangeText}>Six development pillars.</span>
-          </h2>
-          <p className={`${rajdhani.className} uppercase tracking-[0.3em] text-white/80 mt-4 mb-6`}>
-            Purposeful training. Game-speed execution.
-          </p>
-          <p className="text-white/75 text-base leading-relaxed max-w-3xl mb-12">
-            Every Morning Skate block follows a structured six-session curriculum, with each session dedicated to a specific area
-            of hockey development. Through continuous-flow drills, purposeful repetitions and game-like situations, players develop
-            the skills, timing and decision-making required to execute at speed.
-          </p>
+      {/* TRAINING METHODOLOGY – one block per age group */}
+      {morningSkatePrograms.map((program, pi) => {
+        const rows = Math.ceil(program.pillars.length / 2);
+        return (
+          <section key={program.id} id={program.id} className={`py-24 scroll-mt-20 ${pi % 2 === 0 ? 'bg-navy' : 'bg-navy-dark'}`}>
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <p className={`${rajdhani.className} uppercase tracking-[0.3em] text-orange text-sm mb-3`}>
+                Training Methodology | {program.ageGroup}
+              </p>
+              <h2 className={`${kanit.className} uppercase leading-[0.95] text-4xl md:text-6xl`}>
+                <span className="block" style={silverText}>{program.sessionsWord} sessions.</span>
+                <span className="block" style={orangeText}>{program.sessionsWord} development pillars.</span>
+              </h2>
+              <p className={`${rajdhani.className} uppercase tracking-[0.3em] text-white/80 mt-4 mb-6`}>
+                Purposeful training. Game-speed execution.
+              </p>
+              <p className="text-white/75 text-base leading-relaxed max-w-3xl mb-12">{program.intro}</p>
 
-          <div className="grid md:grid-flow-col md:grid-rows-3 md:grid-cols-2 border-t border-white/10">
-            {pillars.map((pillar, idx) => (
-              <div
-                key={pillar.title}
-                className={`flex items-center gap-5 sm:gap-6 py-6 border-b border-white/10 ${
-                  idx >= 3 ? 'md:border-l md:pl-10' : 'md:pr-10'
-                }`}
-              >
-                <div className={`${kanit.className} text-5xl sm:text-6xl leading-none w-[4.5rem] sm:w-24 flex-shrink-0`} style={orangeText}>
-                  {String(idx + 1).padStart(2, '0')}
-                </div>
-                <div className="border-l border-white/20 pl-5 sm:pl-6">
-                  <h3 className={`${rajdhani.className} font-bold uppercase tracking-wide text-lg leading-tight`}>{pillar.title}</h3>
-                  <p className="text-white/70 text-sm leading-relaxed mt-1">{pillar.description}</p>
-                </div>
+              <div className={`grid md:grid-flow-col md:grid-cols-2 border-t border-white/10 ${rows === 2 ? 'md:grid-rows-2' : 'md:grid-rows-3'}`}>
+                {program.pillars.map((pillar, idx) => (
+                  <div
+                    key={pillar.title}
+                    className={`flex items-center gap-5 sm:gap-6 py-6 border-b border-white/10 ${
+                      idx >= rows ? 'md:border-l md:pl-10' : 'md:pr-10'
+                    }`}
+                  >
+                    <div className={`${kanit.className} text-5xl sm:text-6xl leading-none w-[4.5rem] sm:w-24 flex-shrink-0`} style={orangeText}>
+                      {String(idx + 1).padStart(2, '0')}
+                    </div>
+                    <div className="border-l border-white/20 pl-5 sm:pl-6">
+                      <h3 className={`${rajdhani.className} font-bold uppercase tracking-wide text-lg leading-tight`}>{pillar.title}</h3>
+                      <p className="text-white/70 text-sm leading-relaxed mt-1">{pillar.description}</p>
+                    </div>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
 
-          <p className={`${kanit.className} uppercase text-xl md:text-2xl mt-10`}>
-            One consistent curriculum. Fresh drills and challenges every block.
-          </p>
-          <p className="text-white/60 text-sm mt-2 max-w-3xl">
-            Each block delivers the complete six-pillar experience. Rotating drill packages keep training fresh for returning
-            players while allowing new players to join any block.
-          </p>
-        </div>
-      </section>
+              <p className={`${kanit.className} uppercase text-xl md:text-2xl mt-10`}>
+                One consistent curriculum. Fresh drills and challenges every block.
+              </p>
+              <p className="text-white/60 text-sm mt-2 max-w-3xl">
+                Each block delivers the complete {program.sessionsWord.toLowerCase()}-pillar experience. Rotating drill packages keep
+                training fresh for returning players while allowing new players to join any block.
+              </p>
+            </div>
+          </section>
+        );
+      })}
 
       {/* PROGRAM OVERVIEW */}
-      <section className="py-24 bg-navy-dark">
+      <section className="py-24 bg-navy">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className={`${kanit.className} uppercase leading-[0.95] text-4xl md:text-6xl`}>
             <span className="block" style={silverText}>Built for players</span>
@@ -140,28 +143,49 @@ export default function MorningSkatePage({ searchParams }: { searchParams: { reg
             challenge players through purposeful, game-speed development.
           </p>
 
-          <div className="grid sm:grid-cols-2 gap-4">
-            {[...programFacts, { label: 'Program Investment', value: price, price: true }].map((fact) => (
-              <div key={fact.label} className="relative border border-white/10 bg-white/[0.03] px-6 py-4">
-                <span className="absolute left-0 top-4 bottom-4 w-1 bg-orange" aria-hidden="true" />
-                <div className={`${rajdhani.className} uppercase tracking-[0.2em] text-white/70 text-sm`}>{fact.label}</div>
-                <div className={`${rajdhani.className} font-bold text-xl`}>
-                  {'price' in fact ? (
-                    <>
-                      <span className="text-orange text-2xl">${fact.value}</span> per block
-                    </>
-                  ) : (
-                    fact.value
-                  )}
+          <div className="grid lg:grid-cols-2 gap-10">
+            {morningSkatePrograms.map((program) => (
+              <div key={program.id}>
+                <h3 className={`${kanit.className} uppercase text-3xl mb-4`} style={orangeText}>{program.ageGroup}</h3>
+                <div className="grid sm:grid-cols-2 gap-4">
+                  {[
+                    { label: 'Program Format', value: `${program.sessions} on-ice sessions` },
+                    { label: 'Training Days', value: program.trainingDays },
+                    { label: 'Session Time', value: program.sessionTime },
+                    ...sharedFacts,
+                    { label: 'Program Investment', value: program.priceCad.toFixed(2), price: true },
+                  ].map((fact: { label: string; value: string; price?: boolean }) => (
+                    <div key={fact.label} className="relative border border-white/10 bg-white/[0.03] px-6 py-4">
+                      <span className="absolute left-0 top-4 bottom-4 w-1 bg-orange" aria-hidden="true" />
+                      <div className={`${rajdhani.className} uppercase tracking-[0.2em] text-white/70 text-sm`}>{fact.label}</div>
+                      <div className={`${rajdhani.className} font-bold text-xl`}>
+                        {fact.price ? (
+                          <>
+                            <span className="text-orange text-2xl">${fact.value}</span> per block
+                          </>
+                        ) : (
+                          fact.value
+                        )}
+                      </div>
+                    </div>
+                  ))}
                 </div>
+                <p className={`${kanit.className} uppercase text-lg mt-6`}>
+                  {program.sessionsWord} sessions. {program.sessionsWord} development pillars.{' '}
+                  <span className="text-orange">One complete training experience.</span>
+                </p>
               </div>
             ))}
           </div>
 
-          <p className={`${kanit.className} uppercase text-lg md:text-xl mt-10`}>
-            Six sessions. Six development pillars. <span className="text-orange">One complete training experience.</span>
-          </p>
-          <p className="text-white/60 text-sm mt-2 max-w-3xl">
+          <div className="relative border border-white/10 bg-white/[0.03] px-6 py-4 mt-10 max-w-md">
+            <span className="absolute left-0 top-4 bottom-4 w-1 bg-orange" aria-hidden="true" />
+            <div className={`${rajdhani.className} uppercase tracking-[0.2em] text-white/70 text-sm`}>Location</div>
+            <div className={`${rajdhani.className} font-bold text-xl`}>{location.name}</div>
+            <div className="text-white/70 text-sm mt-0.5">{location.address}</div>
+          </div>
+
+          <p className="text-white/60 text-sm mt-6 max-w-3xl">
             Every block provides a complete development experience through a consistent curriculum and rotating drills designed to
             challenge both new and returning players.
           </p>
@@ -173,7 +197,7 @@ export default function MorningSkatePage({ searchParams }: { searchParams: { reg
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className={`${kanit.className} uppercase leading-[0.95] text-4xl md:text-5xl mb-4`}>Reserve a spot</h2>
           <p className="text-white/70 mb-8">
-            Complete the form below, then pay securely online. ${price} per block · 12–15 skaters per group.
+            Choose your age group, complete the form below, then pay securely online. 12–15 skaters per group.
           </p>
 
           {searchParams.registered && (

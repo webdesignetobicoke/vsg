@@ -1,12 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
+import { contactToMichael, contactToSender } from '@/lib/emailTemplate';
 
 // Configure your email settings here
 // For development, you can use Ethereal Email (fake SMTP service)
 // For production, use your actual SMTP service (Gmail, Sendgrid, etc.)
-
-const esc = (v: unknown) =>
-  String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string));
 
 export async function POST(request: NextRequest) {
   try {
@@ -40,26 +38,8 @@ export async function POST(request: NextRequest) {
     });
 
     // Email content to Michael
-    const emailToMichael = `
-      <h2>New VSG Inquiry</h2>
-      <p><strong>Name:</strong> ${esc(name)}</p>
-      <p><strong>Organization:</strong> ${esc(organization)}</p>
-      <p><strong>Email:</strong> ${esc(email)}</p>
-      <p><strong>Phone:</strong> ${esc(phone) || 'Not provided'}</p>
-      <p><strong>Role:</strong> ${esc(role) || 'Not provided'}</p>
-      <p><strong>Type:</strong> ${esc(type)}</p>
-      <p><strong>Message:</strong></p>
-      <p>${esc(message) || 'No message provided'}</p>
-    `;
-
-    // Email content for confirmation to the user
-    const emailToUser = `
-      <h2>Thank you for contacting Villani Sports Group</h2>
-      <p>Hi ${esc(name)},</p>
-      <p>We've received your inquiry and it has been sent to michael@villanisportsgroup.com.</p>
-      <p>Michael Villani will personally follow up within 1–2 business days to schedule your introductory discussion.</p>
-      <p>Best regards,<br>Villani Sports Group Team</p>
-    `;
+    const emailToMichael = contactToMichael({ name, organization, email, phone, role, type, message });
+    const emailToUser = contactToSender({ name });
 
     // Send email to Michael
     await transporter.sendMail({

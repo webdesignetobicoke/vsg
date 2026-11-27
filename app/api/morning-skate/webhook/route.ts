@@ -3,6 +3,7 @@ import { createHmac, timingSafeEqual } from 'crypto';
 import nodemailer from 'nodemailer';
 import { location, morningSkatePrograms, formatDay } from '@/content/morningSkate';
 import { readBlocks } from '@/lib/skateStore';
+import { registrationToMichael, registrationToParent } from '@/lib/emailTemplate';
 
 // Stripe calls this after a Morning Skate payment succeeds. We email Michael the registration.
 // Setup: in Stripe → Developers → Webhooks, add an endpoint for https://YOUR-SITE/api/morning-skate/webhook
@@ -11,9 +12,6 @@ import { readBlocks } from '@/lib/skateStore';
 export const dynamic = 'force-dynamic';
 
 const NOTIFY_TO = 'michael@villanisportsgroup.com';
-
-const esc = (v: unknown) =>
-  String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string));
 
 // Checks the Stripe-Signature header (HMAC-SHA256 of "timestamp.payload") so only Stripe can trigger emails.
 function validSignature(payload: string, header: string | null, secret: string) {
@@ -69,28 +67,13 @@ export async function POST(request: NextRequest) {
       body: new URLSearchParams({ [`metadata[${key}]`]: 'true' }),
     }).catch(() => {});
 
-  const row = (k: string, v: unknown) => `<tr><td style="padding:4px 12px 4px 0;color:#555"><strong>${k}</strong></td><td>${esc(v) || '—'}</td></tr>`;
-
   // 1) registration details to Michael
   if (!alreadyNotified) {
-    const html = `
-      <h2>New Morning Skate registration (paid)</h2>
-      <table cellpadding="0" cellspacing="0">
-        ${row('Age group', m.age_group)}
-        ${row('Block / dates', m.block)}
-        ${row('Amount paid', amount)}
-        ${row('Player', m.player_name)}
-        ${row('Date of birth', m.birth_date)}
-        ${row('Position', m.position)}
-        ${row('Team / association', m.team)}
-        ${row('Parent / guardian', m.guardian_name)}
-        ${row('Email', pi.receipt_email)}
-        ${row('Phone', m.phone)}
-        ${row('Emergency contact', `${m.emergency_name ?? ''} – ${m.emergency_phone ?? ''}`)}
-        ${row('Medical / allergies', m.medical)}
-        ${row('Waiver accepted', m.waiver_accepted)}
-        ${row('Stripe payment', pi.id)}
-      </table>`;
+    const html = registrationToMichael({
+      ageGroup: m.age_group, block: m.block, amount, player: m.player_name, birth: m.birth_date, position: m.position,
+      team: m.team, guardian: m.guardian_name, email: pi.receipt_email, phone: m.phone, emergencyName: m.emergency_name,
+      emergencyPhone: m.emergency_phone, medical: m.medical, waiver: m.waiver_accepted, paymentId: pi.id,
+    });
     try {
       await transporter.sendMail({
         from,
@@ -110,23 +93,12 @@ export async function POST(request: NextRequest) {
   if (pi.receipt_email && !receiptSent) {
     const program = morningSkatePrograms.find((p) => p.ageGroup === m.age_group);
     const block = (await readBlocks().catch(() => [])).find((b) => b.label === m.block);
-    const dates = block ? block.sessionDates.map(formatDay).join(' · ') : '';
-    const html = `
-      <h2>You&apos;re registered – Morning Skate Hockey</h2>
-      <p>Hi ${esc(m.guardian_name)},</p>
-      <p>Thank you! We&apos;ve received your payment and ${esc(m.player_name)} is registered. Here are the details for your records.</p>
-      <table cellpadding="0" cellspacing="0">
-        ${row('Player', m.player_name)}
-        ${row('Age group', m.age_group)}
-        ${row('Block', m.block)}
-        ${dates ? row('Session dates', dates) : ''}
-        ${program ? row('Time', `${program.sessionTime} (${program.sessions} sessions, 60 minutes each)`) : ''}
-        ${row('Location', `${location.name}, ${location.address}`)}
-        ${row('Amount paid', amount)}
-        ${row('Payment reference', pi.id)}
-      </table>
-      <p>Stripe may also email you its own payment receipt. If anything above looks wrong, just reply to this email.</p>
-      <p>See you on the ice,<br>Villani Sports Group</p>`;
+    const html = registrationToParent({
+      guardian: m.guardian_name, player: m.player_name, ageGroup: m.age_group, block: m.block,
+      dates: block?.sessionDates.map(formatDay),
+      time: program ? `${program.sessionTime} (${program.sessions} sessions, 60 minutes each)` : undefined,
+      locationName: location.name, locationAddress: location.address, amount, paymentId: pi.id,
+    });
     try {
       await transporter.sendMail({
         from,

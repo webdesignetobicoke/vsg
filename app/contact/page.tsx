@@ -93,7 +93,8 @@ export default function ContactPage() {
       </section>
 
       {/* FORM + SIDEBAR */}
-      <section className="py-24 bg-slate-custom">
+      <section className="relative py-24 bg-gradient-to-br from-navy-dark via-navy to-navy-dark">
+        <div className="absolute top-0 left-0 right-0 h-1 bg-orange" />
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
 
@@ -242,18 +243,18 @@ export default function ContactPage() {
               <div>
               <h3 className="section-eyebrow">Next Steps</h3>
               <div className="accent-bar" />
-              <h4 className="font-display font-bold text-3xl text-navy uppercase mb-1">The Partnership Process</h4>
-                <p className="text-gray-500 text-base mb-6">Designed to move at your pace, with full transparency throughout.</p>
+              <h4 className="font-display font-bold text-3xl text-white uppercase mb-1">The Partnership Process</h4>
+                <p className="text-white/70 text-base mb-6">Designed to move at your pace, with full transparency throughout.</p>
 
                 <div className="space-y-4">
                   {nextSteps.map((step) => (
                     <div key={step.num} className="flex gap-4">
-                      <div className="w-10 h-10 rounded-full bg-navy flex items-center justify-center text-orange font-display font-black text-lg flex-shrink-0 border-2 border-orange">
+                      <div className="w-10 h-10 rounded-full bg-navy-dark flex items-center justify-center text-orange font-display font-black text-lg flex-shrink-0 border-2 border-orange">
                         {step.num}
                       </div>
                       <div>
-                        <h5 className="font-display font-bold text-lg text-navy uppercase">{step.title}</h5>
-                        <p className="text-gray-500 text-base mt-0.5 leading-relaxed">{step.description}</p>
+                        <h5 className="font-display font-bold text-lg text-white uppercase">{step.title}</h5>
+                        <p className="text-white/70 text-base mt-0.5 leading-relaxed">{step.description}</p>
                       </div>
                     </div>
                   ))}

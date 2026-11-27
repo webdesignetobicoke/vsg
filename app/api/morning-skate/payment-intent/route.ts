@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { MORNING_SKATE_LIVE, morningSkatePrograms, morningSkateBlocks } from '@/content/morningSkate';
+import { MORNING_SKATE_LIVE, morningSkatePrograms } from '@/content/morningSkate';
+import { readBlocks } from '@/lib/skateStore';
 
 // Creates a Stripe PaymentIntent for one Morning Skate block; the card form on the page confirms it.
 // Setup: STRIPE_SECRET_KEY (server) and NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY (browser) in the environment.
@@ -18,8 +19,9 @@ export async function POST(request: NextRequest) {
   const program = morningSkatePrograms.find((p) => p.id === body.programId);
   if (!program) return NextResponse.json({ error: 'Please select an age group.' }, { status: 400 });
 
-  const block = morningSkateBlocks.find((b) => b.id === body.blockId && b.program === program.id);
-  if (morningSkateBlocks.some((b) => b.program === program.id) && (!block || block.full)) {
+  const blocks = await readBlocks();
+  const block = blocks.find((b) => b.id === body.blockId && b.program === program.id);
+  if (blocks.some((b) => b.program === program.id) && (!block || block.full || block.closed)) {
     return NextResponse.json({ error: 'Please select an available block.' }, { status: 400 });
   }
 

@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { Kanit, Rajdhani, Red_Hat_Display } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { MORNING_SKATE_LIVE, morningSkatePrograms, sharedFacts, location } from '@/content/morningSkate';
+import { readBlocks } from '@/lib/skateStore';
 import MorningSkateRegistration from '@/components/MorningSkateRegistration';
 
 const kanit = Kanit({ subsets: ['latin'], weight: ['800', '900'], style: 'italic', display: 'swap' });
@@ -27,8 +28,9 @@ export const metadata: Metadata = {
     'Morning Skate is an early-morning, high-tempo hockey development program for competitive U10–U13 minor hockey players at Canlan Etobicoke.',
 };
 
-export default function MorningSkatePage({ searchParams }: { searchParams: { registered?: string; cancelled?: string } }) {
+export default async function MorningSkatePage({ searchParams }: { searchParams: { registered?: string; cancelled?: string } }) {
   if (!MORNING_SKATE_LIVE) notFound();
+  const blocks = await readBlocks();
 
   return (
     <div className={`${redHat.className} bg-navy-dark text-white`}>
@@ -143,38 +145,61 @@ export default function MorningSkatePage({ searchParams }: { searchParams: { reg
             challenge players through purposeful, game-speed development.
           </p>
 
-          <div className="grid lg:grid-cols-2 gap-10">
+          <div className="grid lg:grid-cols-2 gap-8">
             {morningSkatePrograms.map((program) => (
-              <div key={program.id}>
-                <h3 className={`${kanit.className} uppercase text-3xl mb-4`} style={orangeText}>{program.ageGroup}</h3>
-                <div className="grid sm:grid-cols-2 gap-4">
+              <article key={program.id} className="relative bg-navy-dark border border-white/10 overflow-hidden flex flex-col">
+                <div className="h-1.5 bg-gradient-to-r from-orange via-[#F2601F] to-transparent" />
+
+                {/* header: age group + price */}
+                <div className="flex items-end justify-between gap-4 px-6 sm:px-8 pt-7 pb-6">
+                  <div>
+                    <div className={`${rajdhani.className} uppercase tracking-[0.3em] text-white/60 text-xs`}>Age group</div>
+                    <h3 className={`${kanit.className} uppercase leading-none text-5xl sm:text-6xl`} style={orangeText}>
+                      {program.ageGroup}
+                    </h3>
+                  </div>
+                  <div className="text-right">
+                    <div className={`${kanit.className} leading-none text-4xl sm:text-5xl`}>${program.priceCad.toFixed(2)}</div>
+                    <div className={`${rajdhani.className} uppercase tracking-[0.2em] text-white/60 text-xs mt-1`}>per block</div>
+                  </div>
+                </div>
+
+                {/* headline stats */}
+                <div className="grid grid-cols-3 border-y border-white/10 bg-white/[0.03] text-center">
                   {[
-                    { label: 'Program Format', value: `${program.sessions} on-ice sessions` },
-                    { label: 'Training Days', value: program.trainingDays },
-                    { label: 'Session Time', value: program.sessionTime },
-                    ...sharedFacts,
-                    { label: 'Program Investment', value: program.priceCad.toFixed(2), price: true },
-                  ].map((fact: { label: string; value: string; price?: boolean }) => (
-                    <div key={fact.label} className="relative border border-white/10 bg-white/[0.03] px-6 py-4">
-                      <span className="absolute left-0 top-4 bottom-4 w-1 bg-orange" aria-hidden="true" />
-                      <div className={`${rajdhani.className} uppercase tracking-[0.2em] text-white/70 text-sm`}>{fact.label}</div>
-                      <div className={`${rajdhani.className} font-bold text-xl`}>
-                        {fact.price ? (
-                          <>
-                            <span className="text-orange text-2xl">${fact.value}</span> per block
-                          </>
-                        ) : (
-                          fact.value
-                        )}
+                    { big: String(program.sessions), small: 'on-ice sessions' },
+                    { big: program.trainingDays.split(' / ').map((d) => d.slice(0, 3)).join(' · '), small: 'training days' },
+                    { big: program.sessionTime.replace(/ AM/g, '').replace(' – ', '–') + ' AM', small: 'session time' },
+                  ].map((s, i) => (
+                    <div key={s.small} className={`px-2 py-5 ${i > 0 ? 'border-l border-white/10' : ''}`}>
+                      <div className={`${rajdhani.className} font-bold text-xl sm:text-2xl leading-tight`}>{s.big}</div>
+                      <div className={`${rajdhani.className} uppercase tracking-[0.15em] text-white/60 text-[11px] sm:text-xs mt-1`}>
+                        {s.small}
                       </div>
                     </div>
                   ))}
                 </div>
-                <p className={`${kanit.className} uppercase text-lg mt-6`}>
-                  {program.sessionsWord} sessions. {program.sessionsWord} development pillars.{' '}
-                  <span className="text-orange">One complete training experience.</span>
-                </p>
-              </div>
+
+                {/* details list */}
+                <dl className="px-6 sm:px-8 py-4 flex-1">
+                  {sharedFacts.map((fact) => (
+                    <div key={fact.label} className="flex justify-between gap-4 py-3 border-b border-white/10 last:border-b-0">
+                      <dt className={`${rajdhani.className} uppercase tracking-[0.15em] text-white/60 text-sm`}>{fact.label}</dt>
+                      <dd className={`${rajdhani.className} font-semibold text-lg text-right`}>{fact.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+
+                <div className="px-6 sm:px-8 pb-8">
+                  <p className={`${kanit.className} uppercase text-sm sm:text-base mb-5`}>
+                    {program.sessionsWord} sessions. {program.sessionsWord} development pillars.{' '}
+                    <span className="text-orange">One complete training experience.</span>
+                  </p>
+                  <a href="#register" className="btn-primary w-full py-4 text-sm text-center">
+                    Register for {program.ageGroup}
+                  </a>
+                </div>
+              </article>
             ))}
           </div>
 
@@ -193,28 +218,21 @@ export default function MorningSkatePage({ searchParams }: { searchParams: { reg
       </section>
 
       {/* REGISTRATION */}
-      <section id="register" className="py-24 bg-navy scroll-mt-20">
+      <section id="register" className="relative py-24 rink-bg scroll-mt-20">
+        <div className="absolute top-0 left-0 right-0 h-1 bg-orange" />
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className={`${kanit.className} uppercase leading-[0.95] text-4xl md:text-5xl mb-4`}>Reserve a spot</h2>
           <p className="text-white/70 mb-8">
             Choose your age group, complete the form below, then pay securely online. 12–15 skaters per group.
           </p>
 
-          {searchParams.registered && (
-            <div className="border border-orange bg-orange/10 p-6 mb-8" role="status">
-              <div className={`${rajdhani.className} font-bold uppercase tracking-wide text-lg`}>You&apos;re registered</div>
-              <p className="text-white/80 text-sm mt-1">
-                Payment received. A confirmation will be sent to the email you provided.
-              </p>
-            </div>
-          )}
           {searchParams.cancelled && (
             <div className="border border-white/20 bg-white/5 p-6 mb-8" role="status">
               <p className="text-white/80 text-sm">Payment was cancelled. Your spot is not reserved until payment is complete.</p>
             </div>
           )}
 
-          <MorningSkateRegistration fontClassName={rajdhani.className} />
+          <MorningSkateRegistration fontClassName={rajdhani.className} blocks={blocks} />
         </div>
       </section>
     </div>

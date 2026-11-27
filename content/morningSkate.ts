@@ -9,6 +9,7 @@ export type MorningSkateProgram = {
   sessionsWord: string; // 'Four' / 'Six' – used in headings
   sessions: number;
   trainingDays: string;
+  weekdays: number[]; // 1 = Mon … 5 = Fri – used to work out each block's session dates
   sessionTime: string;
   priceCad: number;
   intro: string;
@@ -21,7 +22,8 @@ export const morningSkatePrograms: MorningSkateProgram[] = [
     ageGroup: 'U10/U11',
     sessionsWord: 'Four',
     sessions: 4,
-    trainingDays: 'Monday / Tuesday',
+    trainingDays: 'Monday / Wednesday',
+    weekdays: [1, 3],
     sessionTime: '7:15 AM – 8:15 AM',
     priceCad: 299.99,
     intro:
@@ -39,6 +41,7 @@ export const morningSkatePrograms: MorningSkateProgram[] = [
     sessionsWord: 'Six',
     sessions: 6,
     trainingDays: 'Monday / Wednesday / Thursday',
+    weekdays: [1, 3, 4],
     sessionTime: '6:15 AM – 7:15 AM',
     priceCad: 449.99,
     intro:
@@ -54,12 +57,57 @@ export const morningSkatePrograms: MorningSkateProgram[] = [
   },
 ];
 
-// Add upcoming blocks here. When the list has items, the registration form shows a block selector.
-//   id:      short unique id, e.g. 'nov-2026-u12'
-//   program: which program it belongs to – 'u10-u11' or 'u12-u13'
-//   label:   what registrants see, e.g. 'Block 1 – Nov 3–14, 2026 (Mon/Wed/Thu, 6:15–7:15 AM)'
-//   full:    set true to mark a block as sold out (optional)
-export const morningSkateBlocks: { id: string; program: string; label: string; full?: boolean }[] = [];
+// A block as it is stored (edited in /admin/morning-skate).
+export type StoredBlock = {
+  id: string;
+  program: string; // 'u10-u11' or 'u12-u13'
+  sessionDates: string[]; // YYYY-MM-DD, one per on-ice session
+  full?: boolean; // true = sold out
+  closed?: boolean; // true = visible but not open for registration yet ("Registration opens soon")
+};
+
+// A block ready to display: adds the first/last dates and a label.
+export type MorningSkateBlock = StoredBlock & {
+  start: string; // first session
+  end: string; // last session
+  label: string; // shown in the order summary and Stripe
+};
+
+const fmt = (iso: string, opts: Intl.DateTimeFormatOptions) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-CA', { timeZone: 'UTC', ...opts });
+export const formatDay = (iso: string) => fmt(iso, { weekday: 'short', month: 'short', day: 'numeric' }); // "Mon, Jan 18"
+export const formatShort = (iso: string) => fmt(iso, { month: 'short', day: 'numeric' }); // "Jan 18"
+
+export function buildBlock(b: StoredBlock): MorningSkateBlock {
+  const sessionDates = [...b.sessionDates].sort();
+  const start = sessionDates[0] ?? '';
+  const end = sessionDates[sessionDates.length - 1] ?? '';
+  return {
+    ...b,
+    sessionDates,
+    start,
+    end,
+    label: start ? `${formatShort(start)} – ${formatShort(end)}, ${end.slice(0, 4)} (starts ${formatDay(start)})` : 'Dates to be announced',
+  };
+}
+
+// Every training day of a program between two dates – used by the admin's "fill dates" button.
+export function autoDates(programId: string, start: string, end: string): string[] {
+  const days = morningSkatePrograms.find((p) => p.id === programId)?.weekdays ?? [];
+  const out: string[] = [];
+  for (let d = new Date(`${start}T12:00:00Z`); d <= new Date(`${end}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + 1)) {
+    if (days.includes(d.getUTCDay())) out.push(d.toISOString().slice(0, 10));
+  }
+  return out;
+}
+
+// Starting blocks, used until the first save in /admin/morning-skate.
+export const defaultBlocks: StoredBlock[] = [
+  { id: 'jan-2027-u10-u11', program: 'u10-u11', sessionDates: ['2027-01-18', '2027-01-20', '2027-01-25', '2027-01-27'] },
+  { id: 'jan-2027-u12-u13', program: 'u12-u13', sessionDates: ['2027-01-18', '2027-01-20', '2027-01-21', '2027-01-25', '2027-01-27', '2027-01-28'] },
+  { id: 'feb-2027-u10-u11', program: 'u10-u11', sessionDates: ['2027-02-01', '2027-02-03', '2027-02-08', '2027-02-10'], closed: true },
+  { id: 'feb-2027-u12-u13', program: 'u12-u13', sessionDates: ['2027-02-01', '2027-02-03', '2027-02-04', '2027-02-08', '2027-02-10', '2027-02-11'], closed: true },
+];
 
 // Details shared by both programs.
 export const sharedFacts = [

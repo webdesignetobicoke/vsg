@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { loadStripe } from '@stripe/stripe-js';
 import { Elements, PaymentElement, useElements, useStripe } from '@stripe/react-stripe-js';
-import { morningSkatePrograms, morningSkateBlocks } from '@/content/morningSkate';
+import { morningSkatePrograms } from '@/content/morningSkate';
 
 const publishableKey = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY;
 const stripePromise = publishableKey ? loadStripe(publishableKey) : null;
@@ -11,6 +11,7 @@ const stripePromise = publishableKey ? loadStripe(publishableKey) : null;
 interface Props {
   fontClassName: string;
   details: { playerName: string; email: string; programId: string; blockId: string } & Record<string, unknown>;
+  blockLabel?: string;
   onBack: () => void;
 }
 
@@ -49,12 +50,11 @@ function PayButton({ price }: { price: string }) {
   );
 }
 
-export default function MorningSkatePayment({ fontClassName, details, onBack }: Props) {
+export default function MorningSkatePayment({ fontClassName, details, blockLabel, onBack }: Props) {
   const [clientSecret, setClientSecret] = useState('');
   const [error, setError] = useState('');
   const program = morningSkatePrograms.find((p) => p.id === details.programId);
   const price = (program?.priceCad ?? 0).toFixed(2);
-  const block = morningSkateBlocks.find((b) => b.id === details.blockId);
 
   useEffect(() => {
     if (!stripePromise) return;
@@ -86,10 +86,10 @@ export default function MorningSkatePayment({ fontClassName, details, onBack }: 
             <dt className="text-white/70">Program</dt>
             <dd className="text-right">Morning Skate Hockey {program?.ageGroup} – 1 block ({program?.sessions} sessions)</dd>
           </div>
-          {block && (
+          {blockLabel && (
             <div className="flex justify-between gap-4">
               <dt className="text-white/70">Block</dt>
-              <dd className="text-right">{block.label}</dd>
+              <dd className="text-right">{blockLabel}</dd>
             </div>
           )}
           <div className="flex justify-between gap-4">

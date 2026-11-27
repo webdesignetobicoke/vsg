@@ -84,8 +84,10 @@ export async function POST(request: NextRequest) {
     );
   } catch (error) {
     console.error('Email error:', error);
+    // a short reason code (e.g. EAUTH = wrong login) helps diagnose problems; it never includes any secret
+    const code = (error as { code?: string })?.code;
     return NextResponse.json(
-      { error: 'Failed to send email' },
+      { error: `Failed to send email${code ? ` (${code})` : ''}` },
       { status: 500 }
     );
   }

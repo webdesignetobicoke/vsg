@@ -16,12 +16,14 @@ export type MorningSkateProgram = {
   sessionTime: string;
   priceCad: number;
   intro?: string; // optional paragraph under the heading
+  hideCurriculumNote?: boolean; // true = hide the "One consistent curriculum…" note under the pillars
   pillars: { title: string; description: string }[];
 };
 
 export const morningSkatePrograms: MorningSkateProgram[] = [
   {
     id: 'u10-u11',
+    hideCurriculumNote: true,
     ageGroup: 'U10/U11',
     sessionsWord: 'Four',
     sessions: 4,
@@ -38,6 +40,7 @@ export const morningSkatePrograms: MorningSkateProgram[] = [
   },
   {
     id: 'u12-u13',
+    hideCurriculumNote: true,
     ageGroup: 'U12/U13',
     sessionsWord: 'Six',
     sessions: 6,

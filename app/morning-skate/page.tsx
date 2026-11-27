@@ -5,7 +5,7 @@ import { Kanit, Rajdhani, Red_Hat_Display } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { MORNING_SKATE_LIVE, morningSkatePrograms, sharedFacts, location } from '@/content/morningSkate';
 import { readBlocks } from '@/lib/skateStore';
-import MorningSkateRegistration from '@/components/MorningSkateRegistration';
+import MorningSkateRegistrationSteps from '@/components/MorningSkateRegistrationSteps';
 
 const kanit = Kanit({ subsets: ['latin'], weight: ['800', '900'], style: 'italic', display: 'swap' });
 const rajdhani = Rajdhani({ subsets: ['latin'], weight: ['500', '600', '700'], display: 'swap' });
@@ -80,7 +80,7 @@ export default async function MorningSkatePage({ searchParams }: { searchParams:
                 One consistent curriculum. Fresh drills and challenges every block.
               </p>
               <p className="text-white/60 text-sm mt-2">
-                Each block delivers the complete six-pillar experience. Rotating drill packages keep training fresh for returning
+                Each block delivers the complete training experience. Rotating drill packages keep training fresh for returning
                 players while allowing new players to join any block.
               </p>
             </div>
@@ -91,68 +91,92 @@ export default async function MorningSkatePage({ searchParams }: { searchParams:
         </div>
       </section>
 
-      {/* TRAINING METHODOLOGY – one block per age group */}
-      {morningSkatePrograms.map((program, pi) => {
-        const rows = Math.ceil(program.pillars.length / 2);
+      {/* U10/U11 TRAINING METHODOLOGY – light section with four cards */}
+      {(() => {
+        const program = morningSkatePrograms[0];
         return (
-          <section key={program.id} id={program.id} className={`py-24 scroll-mt-20 ${pi % 2 === 0 ? 'bg-navy' : 'bg-navy-dark'}`}>
+          <section className="relative py-24 bg-white text-navy">
+            <div className="absolute top-0 left-0 right-0 h-1 bg-orange" />
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-              <p className={`${rajdhani.className} uppercase tracking-[0.3em] text-orange text-sm mb-3`}>
+              <p className={`${rajdhani.className} uppercase tracking-[0.3em] text-orange text-sm font-bold mb-3`}>
                 Training Methodology | {program.ageGroup}
               </p>
-              <h2 className={`${kanit.className} uppercase leading-[0.95] text-4xl md:text-6xl`}>
-                <span className="block" style={silverText}>{program.sessionsWord} sessions.</span>
-                <span className="block" style={orangeText}>{program.sessionsWord} development pillars.</span>
+              <h2 className={`${kanit.className} uppercase leading-[0.95] text-4xl md:text-6xl text-navy`}>
+                {program.sessionsWord} sessions.
+                <span className="block text-orange">{program.sessionsWord} development pillars.</span>
               </h2>
-              <p className={`${rajdhani.className} uppercase tracking-[0.3em] text-white/80 mt-4 ${program.intro ? 'mb-6' : 'mb-12'}`}>
+              <p className={`${rajdhani.className} uppercase tracking-[0.3em] text-navy/70 mt-4 mb-12`}>
                 Purposeful training. Game-speed execution.
               </p>
-              {program.intro && <p className="text-white/75 text-base leading-relaxed max-w-3xl mb-12">{program.intro}</p>}
-
-              <div className={`grid md:grid-flow-col md:grid-cols-2 border-t border-white/10 ${rows === 2 ? 'md:grid-rows-2' : 'md:grid-rows-3'}`}>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
                 {program.pillars.map((pillar, idx) => (
-                  <div
-                    key={pillar.title}
-                    className={`flex items-center gap-5 sm:gap-6 py-6 border-b border-white/10 ${
-                      idx >= rows ? 'md:border-l md:pl-10' : 'md:pr-10'
-                    }`}
-                  >
-                    <div className={`${kanit.className} text-5xl sm:text-6xl leading-none w-[4.5rem] sm:w-24 flex-shrink-0`} style={orangeText}>
+                  <div key={pillar.title} className="relative bg-slate-50 border border-navy/10 border-t-4 border-t-orange p-6 pt-8 shadow-sm">
+                    <div className={`${kanit.className} absolute top-2 right-4 text-7xl leading-none text-navy/[0.07]`}>
                       {String(idx + 1).padStart(2, '0')}
                     </div>
-                    <div className="border-l border-white/20 pl-5 sm:pl-6">
-                      <h3 className={`${rajdhani.className} font-bold uppercase tracking-wide text-lg leading-tight`}>{pillar.title}</h3>
-                      <p className="text-white/70 text-sm leading-relaxed mt-1">{pillar.description}</p>
-                    </div>
+                    <div className={`${kanit.className} text-orange text-3xl leading-none mb-3`}>{String(idx + 1).padStart(2, '0')}</div>
+                    <h3 className={`${rajdhani.className} font-bold uppercase tracking-wide text-lg leading-tight mb-2`}>{pillar.title}</h3>
+                    <p className="text-navy/70 text-sm leading-relaxed">{pillar.description}</p>
                   </div>
                 ))}
               </div>
-
-              <p className={`${kanit.className} uppercase text-xl md:text-2xl mt-10`}>
-                One consistent curriculum. Fresh drills and challenges every block.
-              </p>
-              <p className="text-white/60 text-sm mt-2 max-w-3xl">
-                Each block delivers the complete {program.sessionsWord.toLowerCase()}-pillar experience. Rotating drill packages keep
-                training fresh for returning players while allowing new players to join any block.
-              </p>
             </div>
           </section>
         );
-      })}
+      })()}
+
+      {/* U12/U13 TRAINING METHODOLOGY – navy section with six cards */}
+      {(() => {
+        const program = morningSkatePrograms[1];
+        const n = (i: number) => String(i + 1).padStart(2, '0');
+        const sub = 'Purposeful training. Game-speed execution.';
+        const eyebrow = (_num: number, tone: 'dark' | 'light' | 'orange' = 'dark') => (
+          <p
+            className={`${rajdhani.className} uppercase tracking-[0.3em] text-sm font-bold mb-3 ${tone === 'orange' ? 'text-white' : 'text-orange'}`}
+          >
+            Training Methodology | {program.ageGroup}
+          </p>
+        );
+        const wrap = 'max-w-6xl mx-auto px-4 sm:px-6 lg:px-8';
+        return (
+          <>
+            {/* six cards (3 x 2) */}
+            <section className="relative py-24 bg-navy text-white">
+              <div className="absolute top-0 left-0 right-0 h-1 bg-orange" />
+              <div className={wrap}>
+                {eyebrow(1)}
+                <h2 className={`${kanit.className} uppercase leading-[0.95] text-4xl md:text-6xl text-white`}>
+                  {program.sessionsWord} sessions.
+                  <span className="block text-orange">{program.sessionsWord} development pillars.</span>
+                </h2>
+                <p className={`${rajdhani.className} uppercase tracking-[0.3em] text-white/80 mt-4 mb-12`}>{sub}</p>
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {program.pillars.map((p, i) => (
+                    <div key={p.title} className="relative bg-white border border-navy/10 border-t-4 border-t-orange p-6 pt-8 shadow-md">
+                      <div className={`${kanit.className} absolute top-2 right-4 text-7xl leading-none text-navy/[0.07]`}>{n(i)}</div>
+                      <div className={`${kanit.className} text-orange text-3xl leading-none mb-3`}>{n(i)}</div>
+                      <h3 className={`${rajdhani.className} font-bold uppercase tracking-wide text-lg leading-tight mb-2 text-navy`}>{p.title}</h3>
+                      <p className="text-navy/70 text-sm leading-relaxed">{p.description}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+          </>
+        );
+      })()}
 
       {/* PROGRAM OVERVIEW */}
-      <section className="py-24 bg-navy">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative py-24 bg-navy-dark overflow-hidden">
+        <div className="absolute -right-48 -top-48 w-[40rem] h-[40rem] rounded-full bg-orange/10 blur-3xl" aria-hidden="true" />
+        <div className="absolute top-0 left-0 right-0 h-px bg-white/10" />
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className={`${kanit.className} uppercase leading-[0.95] text-4xl md:text-6xl`}>
             <span className="block" style={silverText}>Built for players</span>
             <span className="block" style={orangeText}>who want more.</span>
           </h2>
-          <p className={`${rajdhani.className} uppercase tracking-[0.3em] text-white/80 mt-4 mb-6`}>
+          <p className={`${rajdhani.className} uppercase tracking-[0.3em] text-white/80 mt-4 mb-10`}>
             A focused, high-intensity development experience.
-          </p>
-          <p className="text-white/75 text-base leading-relaxed max-w-3xl mb-10">
-            Morning Skate delivers small-group, high-tempo hockey training designed to maximize repetitions, maintain intensity and
-            challenge players through purposeful, game-speed development.
           </p>
 
           <div className="grid lg:grid-cols-2 gap-8">
@@ -219,11 +243,6 @@ export default async function MorningSkatePage({ searchParams }: { searchParams:
             <div className={`${rajdhani.className} font-bold text-xl`}>{location.name}</div>
             <div className="text-white/70 text-sm mt-0.5">{location.address}</div>
           </div>
-
-          <p className="text-white/60 text-sm mt-6 max-w-3xl">
-            Every block provides a complete development experience through a consistent curriculum and rotating drills designed to
-            challenge both new and returning players.
-          </p>
         </div>
       </section>
 
@@ -242,7 +261,7 @@ export default async function MorningSkatePage({ searchParams }: { searchParams:
             </div>
           )}
 
-          <MorningSkateRegistration fontClassName={rajdhani.className} blocks={blocks} />
+          <MorningSkateRegistrationSteps fontClassName={rajdhani.className} blocks={blocks} />
         </div>
       </section>
     </div>

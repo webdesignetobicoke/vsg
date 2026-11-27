@@ -3,6 +3,7 @@ import { createHmac, timingSafeEqual } from 'crypto';
 import nodemailer from 'nodemailer';
 import { location, morningSkatePrograms, formatDay } from '@/content/morningSkate';
 import { readBlocks } from '@/lib/skateStore';
+import { ensurePaidInvoice } from '@/lib/stripeInvoice';
 import { registrationToMichael, registrationToParent } from '@/lib/emailTemplate';
 
 // Stripe calls this after a Morning Skate payment succeeds. We email Michael the registration.
@@ -93,7 +94,9 @@ export async function POST(request: NextRequest) {
   if (pi.receipt_email && !receiptSent) {
     const program = morningSkatePrograms.find((p) => p.ageGroup === m.age_group);
     const block = (await readBlocks().catch(() => [])).find((b) => b.label === m.block);
+    const invoice = await ensurePaidInvoice(stripeKey, pi); // null if it failed – the email still goes out
     const html = registrationToParent({
+      invoice,
       guardian: m.guardian_name, player: m.player_name, ageGroup: m.age_group, block: m.block,
       dates: block?.sessionDates.map(formatDay),
       time: program ? `${program.sessionTime} (${program.sessions} sessions, 60 minutes each)` : undefined,
@@ -104,7 +107,7 @@ export async function POST(request: NextRequest) {
         from,
         to: pi.receipt_email,
         replyTo: NOTIFY_TO,
-        subject: `Morning Skate registration confirmed – ${m.player_name}`,
+        subject: invoice?.number ? `Invoice ${invoice.number} – Morning Skate Hockey (Paid)` : `Morning Skate registration confirmed – ${m.player_name}`,
         html,
       });
       await mark('receipt_sent');

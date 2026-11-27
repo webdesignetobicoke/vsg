@@ -3,6 +3,9 @@
 // Set to true to put Morning Skate live: shows the page, nav and footer links, sitemap entry and registration payments.
 export const MORNING_SKATE_LIVE = true;
 
+// Show a "Morning Skate" link in the top navigation menu. The page itself stays live at /morning-skate either way.
+export const MORNING_SKATE_IN_NAV = false;
+
 export type MorningSkateProgram = {
   id: string; // used by the registration form and payment API
   ageGroup: string;
@@ -12,7 +15,7 @@ export type MorningSkateProgram = {
   weekdays: number[]; // 1 = Mon … 5 = Fri – used to work out each block's session dates
   sessionTime: string;
   priceCad: number;
-  intro: string;
+  intro?: string; // optional paragraph under the heading
   pillars: { title: string; description: string }[];
 };
 
@@ -26,8 +29,6 @@ export const morningSkatePrograms: MorningSkateProgram[] = [
     weekdays: [1, 3],
     sessionTime: '7:15 AM – 8:15 AM',
     priceCad: 299.99,
-    intro:
-      'Every U10/U11 Morning Skate block follows a structured four-session curriculum delivered over two weeks. Through continuous-flow drills, purposeful repetitions and game-like situations, players develop the skills, hockey IQ and decision-making required to execute at speed.',
     pillars: [
       { title: 'Foundations of Flow', description: 'Skating, edgework, puck handling, passing and shooting through continuous movement.' },
       { title: 'Transitions & Regroups', description: 'Puck support, passing combinations, timing, spacing and transitioning from defence to offence with speed.' },
@@ -44,8 +45,6 @@ export const morningSkatePrograms: MorningSkateProgram[] = [
     weekdays: [1, 3, 4],
     sessionTime: '6:15 AM – 7:15 AM',
     priceCad: 449.99,
-    intro:
-      'Every Morning Skate block follows a structured six-session curriculum, with each session dedicated to a specific area of hockey development. Through continuous-flow drills, purposeful repetitions and game-like situations, players develop the skills, timing and decision-making required to execute at speed.',
     pillars: [
       { title: 'Foundations of Flow', description: 'Skating, puck handling, passing and shooting through continuous movement.' },
       { title: 'Transitions & Regroups', description: 'Puck support, timing, regroups and attacking with speed.' },

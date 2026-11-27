@@ -70,8 +70,18 @@ export default async function MorningSkatePage({ searchParams }: { searchParams:
                 committed to elevating their game.
               </p>
               <p>
-                Built around high-tempo, continuous-flow training, each session emphasizes purposeful repetitions, game-speed
-                execution and decision-making in realistic hockey situations.
+                Every Morning Skate block follows a high-tempo structured curriculum delivered over two weeks. Through continuous flow drills,
+                purposeful repetitions and game-like situations, players develop the skills, hockey IQ and decision-making required
+                to execute at speed.
+              </p>
+            </div>
+            <div className="mt-8 max-w-2xl">
+              <p className={`${kanit.className} uppercase text-xl md:text-2xl`}>
+                One consistent curriculum. Fresh drills and challenges every block.
+              </p>
+              <p className="text-white/60 text-sm mt-2">
+                Each block delivers the complete six-pillar experience. Rotating drill packages keep training fresh for returning
+                players while allowing new players to join any block.
               </p>
             </div>
             <a href="#register" className="btn-primary px-8 py-4 text-sm mt-8">
@@ -94,10 +104,10 @@ export default async function MorningSkatePage({ searchParams }: { searchParams:
                 <span className="block" style={silverText}>{program.sessionsWord} sessions.</span>
                 <span className="block" style={orangeText}>{program.sessionsWord} development pillars.</span>
               </h2>
-              <p className={`${rajdhani.className} uppercase tracking-[0.3em] text-white/80 mt-4 mb-6`}>
+              <p className={`${rajdhani.className} uppercase tracking-[0.3em] text-white/80 mt-4 ${program.intro ? 'mb-6' : 'mb-12'}`}>
                 Purposeful training. Game-speed execution.
               </p>
-              <p className="text-white/75 text-base leading-relaxed max-w-3xl mb-12">{program.intro}</p>
+              {program.intro && <p className="text-white/75 text-base leading-relaxed max-w-3xl mb-12">{program.intro}</p>}
 
               <div className={`grid md:grid-flow-col md:grid-cols-2 border-t border-white/10 ${rows === 2 ? 'md:grid-rows-2' : 'md:grid-rows-3'}`}>
                 {program.pillars.map((pillar, idx) => (

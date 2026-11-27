@@ -17,7 +17,7 @@ const skateStyle: React.CSSProperties = {
   filter: 'drop-shadow(0 2px 3px rgba(0,0,0,0.6))',
 };
 
-import { MORNING_SKATE_LIVE } from '@/content/morningSkate';
+import { MORNING_SKATE_LIVE, MORNING_SKATE_IN_NAV } from '@/content/morningSkate';
 
 const allLinks = [
   { href: '/', label: 'Home' },
@@ -28,7 +28,7 @@ const allLinks = [
   { href: '/news', label: 'Latest News' },
   { href: '/morning-skate', label: 'Morning Skate' },
 ];
-const navLinks = allLinks.filter((l) => MORNING_SKATE_LIVE || l.href !== '/morning-skate');
+const navLinks = allLinks.filter((l) => (MORNING_SKATE_LIVE && MORNING_SKATE_IN_NAV) || l.href !== '/morning-skate');
 
 export default function Navbar() {
   const pathname = usePathname();

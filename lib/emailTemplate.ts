@@ -9,6 +9,9 @@ const NAVY_DARK = '#051119';
 const ORANGE = '#E84A27';
 const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
 
+const SITE = 'https://www.villanisportsgroup.com';
+const LOGO_BG = '#001e47'; // matches the logo image background
+
 export type Detail = [label: string, value: unknown];
 
 export function sectionLabel(text: string) {
@@ -39,15 +42,20 @@ export function paragraph(html: string) {
   return `<p style="margin:0 0 14px;font-size:16px;line-height:1.65;color:#3b4252;">${html}</p>`;
 }
 
-export function emailLayout(opts: { preheader: string; badge?: string; title: string; intro?: string; bodyHtml: string; footerNote?: string }) {
-  const { preheader, badge, title, intro, bodyHtml, footerNote } = opts;
+export function emailLayout(opts: { preheader: string; badge?: string; title: string; intro?: string; bodyHtml: string; footerNote?: string; morningSkate?: boolean }) {
+  const { preheader, badge, title, intro, bodyHtml, footerNote, morningSkate } = opts;
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${esc(title)}</title></head>
 <body style="margin:0;padding:0;background:${NAVY_DARK};">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:${NAVY_DARK};">${esc(preheader)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${NAVY_DARK};"><tr><td align="center" style="padding:32px 12px;">
   <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;font-family:${FONT};">
-    <tr><td style="padding:0 0 18px;font-size:13px;font-weight:800;letter-spacing:.3em;color:#ffffff;">VILLANI <span style="color:${ORANGE};">SPORTS GROUP</span></td></tr>
+    <tr><td style="background:${LOGO_BG};padding:0;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+        <td align="left" style="padding:0;"><img src="${SITE}/email/vsg-logo.png" width="110" alt="Villani Sports Group" style="display:block;border:0;"></td>
+        ${morningSkate ? `<td align="right" style="padding:8px 14px 8px 0;"><img src="${SITE}/email/morning-skate-logo.png" width="96" alt="Morning Skate Hockey" style="display:block;border:0;"></td>` : ''}
+      </tr></table>
+    </td></tr>
     <tr><td style="height:8px;background:${ORANGE};font-size:0;line-height:0;">&nbsp;</td></tr>
     <tr><td style="background:#ffffff;padding:36px 36px 8px;">
       ${badge ? `<span style="display:inline-block;background:${NAVY};color:#ffffff;font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;padding:7px 12px;">${esc(badge)}</span>` : ''}
@@ -91,6 +99,7 @@ export function registrationToMichael(d: {
   return emailLayout({
     preheader: `${d.player ?? 'A player'} registered for ${d.ageGroup ?? 'Morning Skate'} – ${d.block ?? ''}`,
     badge: 'New registration · Paid',
+    morningSkate: true,
     title: `${d.player ?? 'New player'} is registered`,
     intro: `${d.ageGroup ?? ''} · ${d.block ?? ''}`,
     bodyHtml,
@@ -118,6 +127,7 @@ export function registrationToParent(d: {
   return emailLayout({
     preheader: `${d.player ?? 'Your player'} is registered for Morning Skate Hockey`,
     badge: 'Registration confirmed',
+    morningSkate: true,
     title: `You're registered!`,
     intro: 'Morning Skate Hockey · Canlan Etobicoke',
     bodyHtml,

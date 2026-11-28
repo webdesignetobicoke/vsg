@@ -40,7 +40,7 @@ export async function ensurePaidInvoice(key: string, pi: any): Promise<InvoiceIn
     let id: string | undefined = m.invoice_id;
 
     if (!id) {
-      const email = fresh.receipt_email ?? pi.receipt_email;
+      const email = m.guardian_email || fresh.receipt_email || pi.receipt_email;
       const found = email ? await stripe(key, 'GET', '/customers', { email, limit: 1 }) : { data: [] };
       const customer =
         found.data?.[0] ??

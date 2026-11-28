@@ -141,7 +141,7 @@ export function registrationToParent(d: {
           </tr></table>
         </td></tr></table>`
       : '') +
-    paragraph(`Stripe may also email you its own payment receipt. If anything above looks wrong, just reply to this email.`) +
+    paragraph(`If anything above looks wrong, just reply to this email.`) +
     paragraph(`See you on the ice,<br><strong>Villani Sports Group</strong>`);
   return emailLayout({
     preheader: `${d.player ?? 'Your player'} is registered for Morning Skate Hockey`,

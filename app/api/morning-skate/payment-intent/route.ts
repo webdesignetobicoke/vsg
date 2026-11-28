@@ -33,7 +33,6 @@ export async function POST(request: NextRequest) {
   const params = new URLSearchParams({
     amount: String(Math.round(program.priceCad * 100)),
     currency: 'cad',
-    receipt_email: body.email,
     description: `Morning Skate Hockey ${program.ageGroup}${block ? ` – ${block.label}` : ''}`,
     'automatic_payment_methods[enabled]': 'true',
   });
@@ -43,6 +42,7 @@ export async function POST(request: NextRequest) {
     team: body.team,
     position: body.position,
     guardian_name: body.guardianName,
+    guardian_email: body.email,
     phone: body.phone,
     emergency_name: body.emergencyName,
     emergency_phone: body.emergencyPhone,

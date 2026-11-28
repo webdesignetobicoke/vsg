@@ -41,11 +41,13 @@ export async function POST(request: NextRequest) {
 
   const pi = event.data.object;
   const m = pi.metadata ?? {};
+  // the parent's email is kept in metadata (not receipt_email) so Stripe doesn't send its own second email
+  const parentEmail: string | undefined = m.guardian_email || pi.receipt_email || undefined;
   // only Morning Skate payments (they carry a player name) – ignore anything else on the Stripe account
   if (!m.player_name) return NextResponse.json({ received: true });
   const alreadyNotified = m.notified === 'true';
   const receiptSent = m.receipt_sent === 'true';
-  if (alreadyNotified && (receiptSent || !pi.receipt_email)) return NextResponse.json({ received: true, duplicate: true });
+  if (alreadyNotified && (receiptSent || !parentEmail)) return NextResponse.json({ received: true, duplicate: true });
 
   if (!process.env.SMTP_USER || !process.env.SMTP_PASS) {
     console.error('Morning Skate webhook: SMTP_USER / SMTP_PASS are not set, cannot email registration.');
@@ -72,14 +74,14 @@ export async function POST(request: NextRequest) {
   if (!alreadyNotified) {
     const html = registrationToMichael({
       ageGroup: m.age_group, block: m.block, amount, player: m.player_name, birth: m.birth_date, position: m.position,
-      team: m.team, guardian: m.guardian_name, email: pi.receipt_email, phone: m.phone, emergencyName: m.emergency_name,
+      team: m.team, guardian: m.guardian_name, email: parentEmail, phone: m.phone, emergencyName: m.emergency_name,
       emergencyPhone: m.emergency_phone, medical: m.medical, waiver: m.waiver_accepted, paymentId: pi.id,
     });
     try {
       await transporter.sendMail({
         from,
         to: NOTIFY_TO,
-        replyTo: pi.receipt_email || undefined,
+        replyTo: parentEmail || undefined,
         subject: `Morning Skate registration – ${m.player_name} (${m.age_group ?? ''})`,
         html,
       });
@@ -91,7 +93,7 @@ export async function POST(request: NextRequest) {
   }
 
   // 2) confirmation / receipt to the parent
-  if (pi.receipt_email && !receiptSent) {
+  if (parentEmail && !receiptSent) {
     const program = morningSkatePrograms.find((p) => p.ageGroup === m.age_group);
     const block = (await readBlocks().catch(() => [])).find((b) => b.label === m.block);
     const invoice = await ensurePaidInvoice(stripeKey, pi); // null if it failed – the email still goes out
@@ -105,7 +107,7 @@ export async function POST(request: NextRequest) {
     try {
       await transporter.sendMail({
         from,
-        to: pi.receipt_email,
+        to: parentEmail,
         replyTo: NOTIFY_TO,
         subject: invoice?.number ? `Invoice ${invoice.number} – Morning Skate Hockey (Paid)` : `Morning Skate registration confirmed – ${m.player_name}`,
         html,

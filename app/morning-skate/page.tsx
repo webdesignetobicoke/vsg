@@ -98,16 +98,31 @@ export default async function MorningSkatePage({ searchParams }: { searchParams:
           <section className="relative py-24 bg-white text-navy">
             <div className="absolute top-0 left-0 right-0 h-1 bg-orange" />
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-              <p className={`${rajdhani.className} uppercase tracking-[0.3em] text-orange text-sm font-bold mb-3`}>
-                Training Methodology | {program.ageGroup}
-              </p>
               <h2 className={`${kanit.className} uppercase leading-[0.95] text-4xl md:text-6xl text-navy`}>
                 {program.sessionsWord} sessions.
                 <span className="block text-orange">{program.sessionsWord} development pillars.</span>
               </h2>
-              <p className={`${rajdhani.className} uppercase tracking-[0.3em] text-navy/70 mt-4 mb-12`}>
+              <p className={`${rajdhani.className} uppercase tracking-[0.3em] text-navy/70 mt-4 mb-10`}>
                 Purposeful training. Game-speed execution.
               </p>
+              <div className="flex items-stretch mb-8">
+                <div
+                  className={`${rajdhani.className} flex items-center bg-navy text-white uppercase tracking-[0.22em] text-xs sm:text-sm font-bold pl-5 pr-7 py-2.5`}
+                  style={{ clipPath: 'polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%)' }}
+                >
+                  Training Methodology
+                </div>
+                <div
+                  className={`${kanit.className} -ml-3 flex items-center bg-orange text-white uppercase tracking-wider text-sm sm:text-base pl-6 pr-6 py-2.5`}
+                  style={{ clipPath: 'polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%)' }}
+                >
+                  {program.ageGroup}
+                </div>
+                <div className="ml-4 flex-1 self-center flex flex-col gap-1">
+                  <div className="h-0.5 bg-orange/60" />
+                  <div className="h-px bg-navy/15" />
+                </div>
+              </div>
               <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
                 {program.pillars.map((pillar, idx) => (
                   <div key={pillar.title} className="relative bg-slate-50 border border-navy/10 border-t-4 border-t-orange p-6 pt-8 shadow-sm">
@@ -130,13 +145,6 @@ export default async function MorningSkatePage({ searchParams }: { searchParams:
         const program = morningSkatePrograms[1];
         const n = (i: number) => String(i + 1).padStart(2, '0');
         const sub = 'Purposeful training. Game-speed execution.';
-        const eyebrow = (_num: number, tone: 'dark' | 'light' | 'orange' = 'dark') => (
-          <p
-            className={`${rajdhani.className} uppercase tracking-[0.3em] text-sm font-bold mb-3 ${tone === 'orange' ? 'text-white' : 'text-orange'}`}
-          >
-            Training Methodology | {program.ageGroup}
-          </p>
-        );
         const wrap = 'max-w-6xl mx-auto px-4 sm:px-6 lg:px-8';
         return (
           <>
@@ -144,12 +152,29 @@ export default async function MorningSkatePage({ searchParams }: { searchParams:
             <section className="relative py-24 bg-navy text-white">
               <div className="absolute top-0 left-0 right-0 h-1 bg-orange" />
               <div className={wrap}>
-                {eyebrow(1)}
                 <h2 className={`${kanit.className} uppercase leading-[0.95] text-4xl md:text-6xl text-white`}>
                   {program.sessionsWord} sessions.
                   <span className="block text-orange">{program.sessionsWord} development pillars.</span>
                 </h2>
-                <p className={`${rajdhani.className} uppercase tracking-[0.3em] text-white/80 mt-4 mb-12`}>{sub}</p>
+                <p className={`${rajdhani.className} uppercase tracking-[0.3em] text-white/80 mt-4 mb-10`}>{sub}</p>
+                <div className="flex items-stretch mb-8">
+                  <div
+                    className={`${rajdhani.className} flex items-center bg-white text-navy uppercase tracking-[0.22em] text-xs sm:text-sm font-bold pl-5 pr-7 py-2.5`}
+                    style={{ clipPath: 'polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%)' }}
+                  >
+                    Training Methodology
+                  </div>
+                  <div
+                    className={`${kanit.className} -ml-3 flex items-center bg-orange text-white uppercase tracking-wider text-sm sm:text-base pl-6 pr-6 py-2.5`}
+                    style={{ clipPath: 'polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%)' }}
+                  >
+                    {program.ageGroup}
+                  </div>
+                  <div className="ml-4 flex-1 self-center flex flex-col gap-1">
+                    <div className="h-0.5 bg-orange/70" />
+                    <div className="h-px bg-white/20" />
+                  </div>
+                </div>
                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
                   {program.pillars.map((p, i) => (
                     <div key={p.title} className="relative bg-white border border-navy/10 border-t-4 border-t-orange p-6 pt-8 shadow-md">
@@ -187,10 +212,10 @@ export default async function MorningSkatePage({ searchParams }: { searchParams:
                 {/* header: age group + price */}
                 <div className="flex items-end justify-between gap-4 px-6 sm:px-8 pt-7 pb-6">
                   <div>
-                    <div className={`${rajdhani.className} uppercase tracking-[0.3em] text-white/60 text-xs`}>Age group</div>
                     <h3 className={`${kanit.className} uppercase leading-none text-5xl sm:text-6xl`} style={orangeText}>
                       {program.ageGroup}
                     </h3>
+                    <div className={`${rajdhani.className} uppercase tracking-[0.3em] text-white/60 text-xs mt-2`}>Age group</div>
                   </div>
                   <div className="text-right">
                     <div className={`${kanit.className} leading-none text-4xl sm:text-5xl`}>${program.priceCad.toFixed(2)}</div>

@@ -67,7 +67,7 @@ export function parseBlocks(body: unknown): { blocks?: StoredBlock[]; error?: st
       return { error: 'Every block needs at least one valid session date.' };
     }
     ids.add(id);
-    blocks.push({ id, program, sessionDates: Array.from(new Set(dates as string[])).sort(), ...(b.full === true ? { full: true } : {}), ...(b.closed === true ? { closed: true } : {}) });
+    blocks.push({ id, program, sessionDates: Array.from(new Set(dates as string[])).sort(), ...(b.full === true ? { full: true } : {}), ...(b.closed === true ? { closed: true } : {}), ...(typeof b.sessionTime === 'string' && b.sessionTime.trim() ? { sessionTime: b.sessionTime.trim().slice(0, 40) } : {}) });
   }
   return { blocks };
 }

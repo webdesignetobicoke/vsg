@@ -15,8 +15,8 @@ interface Post {
 
 const today = () => new Date().toISOString().slice(0, 10);
 const blank = () => ({ date: today(), title: '', summary: '', source: 'VSG Announcement', href: '', image: '', body: '' });
-const input = 'w-full border border-gray-300 px-3 py-2.5 text-base text-navy bg-white focus:outline-none focus:border-orange';
-const label = 'block text-xs font-bold uppercase tracking-wider text-navy mb-1';
+const input = 'w-full border border-slate-300 px-3 py-2.5 text-base text-navy bg-white focus:outline-none focus:border-orange focus:ring-2 focus:ring-orange/20';
+const label = 'block text-[11px] font-bold uppercase tracking-[0.15em] text-slate-500 mb-1.5';
 
 export default function NewsAdminPage() {
   const passwordRef = useRef<HTMLInputElement>(null);
@@ -45,6 +45,7 @@ export default function NewsAdminPage() {
   async function save(e: React.FormEvent) {
     e.preventDefault();
     setMessage('');
+    if (!passwordRef.current?.value.trim()) return setMessage('Enter the admin password at the top first.');
     const res = await fetch(editingId ? `/api/news/${editingId}` : '/api/news', {
       method: editingId ? 'PUT' : 'POST',
       headers: { ...headers(), 'Content-Type': 'application/json' },
@@ -98,116 +99,133 @@ export default function NewsAdminPage() {
   }
 
   return (
-    <>
-      {/* HERO */}
-      <section className="relative rink-bg pt-52 md:pt-60 pb-32 hero-clip overflow-hidden">
-        <div className="absolute top-0 left-0 right-0 h-1 orange-strip" />
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="font-display font-black text-6xl md:text-8xl text-white uppercase leading-none tracking-tight mb-6">
-            News<br />
-            <span className="text-orange">Admin</span>
+    <main className="min-h-screen bg-slate-100 pb-28">
+      {/* header band */}
+      <div className="bg-gradient-to-br from-navy-dark via-navy to-navy-dark border-b-4 border-orange pt-48 pb-10">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6">
+          <h1 className="font-display font-black text-4xl sm:text-5xl text-white uppercase leading-none">
+            News <span className="text-orange">posts</span>
           </h1>
-          <p className="text-white text-xl md:text-2xl font-display font-semibold leading-relaxed max-w-2xl">
-            Publish, edit and remove announcements shown on the Latest News page.
-          </p>
-        </div>
-      </section>
+          <p className="text-white/70 mt-3 max-w-2xl">Publish, edit and remove the announcements shown on the Latest News page.</p>
 
-      {/* FORM + POSTS */}
-      <section className="py-24 bg-slate-custom">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div className="text-center mb-12">
-        <div className="section-eyebrow">{editingId ? 'Editing' : 'New Announcement'}</div>
-        <div className="accent-bar mx-auto" />
-        <h2 className="section-title">{editingId ? 'Edit Post' : 'Create a Post'}</h2>
+          <div className="mt-6 max-w-xl">
+            <label className="block text-[11px] font-bold uppercase tracking-[0.15em] text-white/60 mb-1.5" htmlFor="pw">Admin password</label>
+            <input id="pw" ref={passwordRef} type="password" autoComplete="current-password" className={input} />
+          </div>
+        </div>
       </div>
 
-      <form onSubmit={save} className="bg-white border-t-4 border-orange shadow-md p-6 sm:p-10 space-y-5 mb-16">
-        <div>
-          <label className={label}>Admin password</label>
-          <input ref={passwordRef} type="password" autoComplete="current-password" className={input} required />
-        </div>
-        <div className="grid sm:grid-cols-2 gap-4">
-          <div>
-            <label className={label}>Date</label>
-            <input type="date" className={input} value={form.date} onChange={set('date')} required />
-          </div>
-          <div>
-            <label className={label}>Source / tag</label>
-            <input className={input} value={form.source} onChange={set('source')} placeholder="VSG Announcement" />
-          </div>
-        </div>
-        <div>
-          <label className={label}>Title</label>
-          <input className={input} value={form.title} onChange={set('title')} required />
-        </div>
-        <div>
-          <label className={label}>Summary</label>
-          <textarea className={input} rows={3} value={form.summary} onChange={set('summary')} />
-        </div>
-        <div>
-          <label className={label}>Article (optional)</label>
-          <textarea className={input} rows={14} value={form.body} onChange={set('body')} placeholder="Write your article here…" />
-          <p className="text-xs text-gray-500 mt-1">
-            Leave a blank line between paragraphs. Start a line with ## for a heading. When an article is written, the card links to it on this site.
-          </p>
-        </div>
-        <div>
-          <label className={label}>External link (optional — only used when there is no article)</label>
-          <input className={input} value={form.href} onChange={set('href')} placeholder="/morning-skate or https://…" />
-        </div>
-        <div>
-          <label className={label}>Image (optional)</label>
-          <input type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => upload(e.target.files?.[0])} className="text-sm" />
-          {form.image && (
-            <div className="mt-2 flex items-center gap-3 text-xs text-gray-600">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={form.image} alt="" className="h-12 w-auto bg-navy p-1" />
-              <span>{form.image}</span>
-              <button type="button" onClick={() => setForm((f) => ({ ...f, image: '' }))} className="underline">
-                Remove
-              </button>
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-8">
+        {message && <p role="status" className="border-l-4 border-orange bg-white shadow-sm text-navy p-4 mb-6 text-sm">{message}</p>}
+
+        {/* summary */}
+        <div className="grid grid-cols-2 gap-3 mb-8 max-w-md">
+          <div className="bg-white border border-slate-200 p-4 flex items-center gap-3 shadow-sm">
+            <span className="h-3 w-3 rounded-full bg-emerald-500" />
+            <div>
+              <div className="font-display font-black text-2xl text-navy leading-none">{posts.length}</div>
+              <div className="text-xs uppercase tracking-wider text-slate-500 mt-1">Published</div>
             </div>
-          )}
+          </div>
+          <div className="bg-white border border-slate-200 p-4 flex items-center gap-3 shadow-sm">
+            <span className={`h-3 w-3 rounded-full ${editingId ? 'bg-amber-500' : 'bg-slate-300'}`} />
+            <div>
+              <div className="font-display font-black text-2xl text-navy leading-none">{editingId ? 'Editing' : 'New'}</div>
+              <div className="text-xs uppercase tracking-wider text-slate-500 mt-1">Current post</div>
+            </div>
+          </div>
         </div>
-        <div className="flex items-center gap-4">
-          <button type="submit" className="btn-primary">
-            {editingId ? 'Save changes' : 'Publish'}
-          </button>
+
+        <div className="grid lg:grid-cols-5 gap-6 items-start">
+          {/* form card */}
+          <form id="news-form" onSubmit={save} className="lg:col-span-3 bg-white border border-slate-200 shadow-sm overflow-hidden">
+            <div className={`h-1.5 ${editingId ? 'bg-amber-500' : 'bg-orange'}`} />
+            <div className="p-5 sm:p-6 space-y-5">
+              <div className="font-display font-black text-3xl text-navy uppercase leading-none">{editingId ? 'Edit post' : 'Create a post'}</div>
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label className={label}>Date</label>
+                  <input type="date" className={input} value={form.date} onChange={set('date')} required />
+                </div>
+                <div>
+                  <label className={label}>Source / tag</label>
+                  <input className={input} value={form.source} onChange={set('source')} placeholder="VSG Announcement" />
+                </div>
+              </div>
+              <div>
+                <label className={label}>Title</label>
+                <input className={input} value={form.title} onChange={set('title')} required />
+              </div>
+              <div>
+                <label className={label}>Summary</label>
+                <textarea className={input} rows={3} value={form.summary} onChange={set('summary')} />
+              </div>
+              <div>
+                <label className={label}>Article (optional)</label>
+                <textarea className={input} rows={12} value={form.body} onChange={set('body')} placeholder="Write your article here…" />
+                <p className="text-xs text-slate-500 mt-1.5">
+                  Leave a blank line between paragraphs. Start a line with ## for a heading. When an article is written, the card links to it on this site.
+                </p>
+              </div>
+              <div>
+                <label className={label}>External link (optional &ndash; only used when there is no article)</label>
+                <input className={input} value={form.href} onChange={set('href')} placeholder="/morning-skate or https://…" />
+              </div>
+              <div>
+                <label className={label}>Image (optional)</label>
+                <input type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => upload(e.target.files?.[0])} className="text-sm" />
+                {form.image && (
+                  <div className="mt-3 flex items-center gap-3 text-xs text-slate-600 bg-slate-50 border border-slate-200 p-2">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={form.image} alt="" className="h-12 w-auto bg-navy p-1" />
+                    <span className="truncate flex-1">{form.image}</span>
+                    <button type="button" onClick={() => setForm((f) => ({ ...f, image: '' }))} className="text-red-600 font-semibold">
+                      Remove
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+          </form>
+
+          {/* published posts */}
+          <div className="lg:col-span-2 space-y-4">
+            <div className="font-display font-black text-2xl text-navy uppercase">Published posts</div>
+            {posts.length === 0 && <p className="text-slate-500 text-sm">No posts yet.</p>}
+            {posts.map((p) => (
+              <article key={p.id} className={`bg-white border shadow-sm overflow-hidden ${editingId === p.id ? 'border-amber-400' : 'border-slate-200'}`}>
+                <div className={`h-1 ${editingId === p.id ? 'bg-amber-500' : 'bg-emerald-500'}`} />
+                <div className="p-4">
+                  <div className="text-[11px] font-bold uppercase tracking-[0.15em] text-orange">
+                    {p.date}
+                    {p.source ? ` · ${p.source}` : ''}
+                  </div>
+                  <div className="font-semibold text-navy mt-1 leading-snug">{p.title}</div>
+                </div>
+                <div className="flex border-t border-slate-200 text-sm font-semibold">
+                  <button onClick={() => edit(p)} className="flex-1 py-2.5 text-navy hover:bg-slate-50 transition">Edit</button>
+                  <button onClick={() => remove(p)} className="flex-1 py-2.5 text-red-600 hover:bg-red-50 border-l border-slate-200 transition">Delete</button>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* sticky action bar */}
+      <div className="fixed bottom-0 inset-x-0 z-30 bg-navy-dark border-t-2 border-orange">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap gap-3 items-center">
           {editingId && (
-            <button type="button" className="text-sm underline" onClick={() => { setEditingId(null); setForm(blank()); }}>
+            <button type="button" className="border border-white/30 text-white hover:bg-white/10 font-bold uppercase text-sm px-5 py-3 transition" onClick={() => { setEditingId(null); setForm(blank()); }}>
               Cancel edit
             </button>
           )}
-          {message && <span className="text-sm text-navy">{message}</span>}
+          <div className="flex-1 text-sm text-white/70">{editingId ? 'Editing an existing post' : 'Fill in the form, then publish'}</div>
+          <button type="submit" form="news-form" className="bg-orange hover:bg-orange-dark text-white font-bold uppercase tracking-wider text-sm px-8 py-3 transition">
+            {editingId ? 'Save changes' : 'Publish'}
+          </button>
         </div>
-      </form>
-
-      <div className="text-center mb-8">
-        <div className="section-eyebrow">Live on the Site</div>
-        <div className="accent-bar mx-auto" />
-        <h2 className="section-title">Published Posts</h2>
       </div>
-      <ul className="divide-y divide-gray-200 border-t-4 border-orange shadow-md bg-white">
-        {posts.map((p) => (
-          <li key={p.id} className="p-4 flex items-start justify-between gap-4">
-            <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-orange">
-                {p.date}
-                {p.source ? ` · ${p.source}` : ''}
-              </div>
-              <div className="font-semibold text-navy">{p.title}</div>
-            </div>
-            <div className="flex gap-3 text-sm shrink-0">
-              <button onClick={() => edit(p)} className="underline">Edit</button>
-              <button onClick={() => remove(p)} className="underline text-navy/60 hover:text-orange">Delete</button>
-            </div>
-          </li>
-        ))}
-        {posts.length === 0 && <li className="p-4 text-sm text-gray-500">No posts yet.</li>}
-      </ul>
-      </div>
-      </section>
-    </>
+    </main>
   );
 }

@@ -66,7 +66,11 @@ export type StoredBlock = {
   sessionDates: string[]; // YYYY-MM-DD, one per on-ice session
   full?: boolean; // true = sold out
   closed?: boolean; // true = visible but not open for registration yet ("Registration opens soon")
+  sessionTime?: string; // optional override of the program's usual time, e.g. "6:15 AM – 7:15 AM"
 };
+
+// The time to show for a block: its own time if the admin set one, otherwise the program's usual time.
+export const blockTime = (b: { sessionTime?: string } | undefined, programTime: string) => b?.sessionTime?.trim() || programTime;
 
 // A block ready to display: adds the first/last dates and a label.
 export type MorningSkateBlock = StoredBlock & {

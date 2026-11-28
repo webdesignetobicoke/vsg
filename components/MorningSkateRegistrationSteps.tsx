@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { morningSkatePrograms, formatDay, formatShort, type MorningSkateBlock } from '@/content/morningSkate';
+import { blockTime, morningSkatePrograms, formatDay, formatShort, type MorningSkateBlock } from '@/content/morningSkate';
 import MorningSkatePayment from '@/components/MorningSkatePayment';
 
 // Step-by-step (carousel style) version of the Morning Skate registration form.
@@ -122,7 +122,7 @@ export default function MorningSkateRegistrationSteps({ fontClassName, blocks }:
 
     // 1 – dates
     <div key="1">
-      {title('Pick your dates', program ? `${program.ageGroup} · ${program.sessionTime}` : undefined)}
+      {title('Pick your dates', program ? program.ageGroup : undefined)}
       {programBlocks.length === 0 ? (
         <p className="border border-white/20 p-5 text-white/70 text-sm">No blocks are open for this age group right now.</p>
       ) : (
@@ -156,7 +156,7 @@ export default function MorningSkateRegistrationSteps({ fontClassName, blocks }:
                 </div>
                 {program && (
                   <div className="text-white/80 text-sm mt-1">
-                    <span className="text-orange font-semibold">{program.sessionTime}</span> · 60 minutes per session
+                    <span className="text-orange font-semibold">{blockTime(b, program.sessionTime)}</span> · 60 minutes per session
                   </div>
                 )}
                 <div className="flex flex-wrap gap-2 mt-3">
@@ -246,7 +246,7 @@ export default function MorningSkateRegistrationSteps({ fontClassName, blocks }:
         {[
           ['Age group', program ? `${program.ageGroup} · ${program.sessions} sessions` : '—'],
           ['Dates', block ? block.label : '—'],
-          ['Time', program ? program.sessionTime : '—'],
+          ['Time', program ? blockTime(block, program.sessionTime) : '—'],
           ['Player', form.playerName || '—'],
           ['Parent / guardian', `${form.guardianName || '—'} · ${form.email || ''}`],
         ].map(([k, v]) => (

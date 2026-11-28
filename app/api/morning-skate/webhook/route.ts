@@ -99,7 +99,7 @@ export async function POST(request: NextRequest) {
       invoice,
       guardian: m.guardian_name, player: m.player_name, ageGroup: m.age_group, block: m.block,
       dates: block?.sessionDates.map(formatDay),
-      time: program ? `${program.sessionTime} (${program.sessions} sessions, 60 minutes each)` : undefined,
+      time: program ? `${block?.sessionTime?.trim() || program.sessionTime} (${program.sessions} sessions, 60 minutes each)` : undefined,
       locationName: location.name, locationAddress: location.address, amount, paymentId: pi.id,
     });
     try {

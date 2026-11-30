@@ -276,7 +276,6 @@ export default function MorningSkateRegistrationSteps({ fontClassName, blocks }:
           aria-label="Waiver and release of liability"
           className="max-h-56 overflow-y-auto border border-white/15 bg-black/30 p-4 text-xs text-white/70 leading-relaxed space-y-3 focus:outline-none focus:border-orange"
         >
-          <p className="text-orange font-semibold">SAMPLE TEXT ONLY – replace with your own waiver before going live.</p>
           <p>
             <strong className="text-white/90">1. Assumption of risk.</strong> I understand that ice hockey and off-ice training involve inherent risks,
             including falls, collisions, contact with equipment and other participants, and serious injury. I voluntarily allow my child

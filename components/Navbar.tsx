@@ -24,9 +24,9 @@ const allLinks = [
   { href: '/mission', label: 'Mission' },
   { href: '/what-we-do', label: 'What We Do' },
   { href: '/why-vsg', label: 'Why VSG' },
+  { href: '/morning-skate', label: 'Morning Skate' },
   { href: '/contact', label: 'Contact' },
   { href: '/news', label: 'Latest News' },
-  { href: '/morning-skate', label: 'Morning Skate' },
 ];
 const navLinks = allLinks.filter((l) => (MORNING_SKATE_LIVE && MORNING_SKATE_IN_NAV) || l.href !== '/morning-skate');
 

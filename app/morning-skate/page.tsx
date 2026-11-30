@@ -98,25 +98,27 @@ export default async function MorningSkatePage({ searchParams }: { searchParams:
           <section className="relative py-24 bg-white text-navy">
             <div className="absolute top-0 left-0 right-0 h-1 bg-orange" />
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="mb-5">
+                <span
+                  className={`${kanit.className} inline-flex items-center bg-orange text-white uppercase tracking-wider text-xl sm:text-3xl pl-8 pr-8 py-3`}
+                  style={{ clipPath: 'polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%)' }}
+                >
+                  {program.ageGroup}
+                </span>
+              </div>
               <h2 className={`${kanit.className} uppercase leading-[0.95] text-4xl md:text-6xl text-navy`}>
                 {program.sessionsWord} sessions.
                 <span className="block text-orange">{program.sessionsWord} development pillars.</span>
               </h2>
-              <p className={`${rajdhani.className} uppercase tracking-[0.3em] text-navy/70 mt-4 mb-10`}>
+              <p className={`${rajdhani.className} uppercase tracking-[0.3em] text-navy/70 mt-4`}>
                 Purposeful training. Game-speed execution.
               </p>
-              <div className="flex items-stretch mb-8">
+              <div className="flex items-stretch mt-8 mb-10">
                 <div
                   className={`${rajdhani.className} flex items-center bg-navy text-white uppercase tracking-[0.22em] text-xs sm:text-sm font-bold pl-5 pr-7 py-2.5`}
                   style={{ clipPath: 'polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%)' }}
                 >
                   Training Methodology
-                </div>
-                <div
-                  className={`${kanit.className} -ml-3 flex items-center bg-orange text-white uppercase tracking-wider text-sm sm:text-base pl-6 pr-6 py-2.5`}
-                  style={{ clipPath: 'polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%)' }}
-                >
-                  {program.ageGroup}
                 </div>
                 <div className="ml-4 flex-1 self-center flex flex-col gap-1">
                   <div className="h-0.5 bg-orange/60" />
@@ -152,23 +154,25 @@ export default async function MorningSkatePage({ searchParams }: { searchParams:
             <section className="relative py-24 bg-navy text-white">
               <div className="absolute top-0 left-0 right-0 h-1 bg-orange" />
               <div className={wrap}>
+                <div className="mb-5">
+                  <span
+                    className={`${kanit.className} inline-flex items-center bg-orange text-white uppercase tracking-wider text-xl sm:text-3xl pl-8 pr-8 py-3`}
+                    style={{ clipPath: 'polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%)' }}
+                  >
+                    {program.ageGroup}
+                  </span>
+                </div>
                 <h2 className={`${kanit.className} uppercase leading-[0.95] text-4xl md:text-6xl text-white`}>
                   {program.sessionsWord} sessions.
                   <span className="block text-orange">{program.sessionsWord} development pillars.</span>
                 </h2>
-                <p className={`${rajdhani.className} uppercase tracking-[0.3em] text-white/80 mt-4 mb-10`}>{sub}</p>
-                <div className="flex items-stretch mb-8">
+                <p className={`${rajdhani.className} uppercase tracking-[0.3em] text-white/80 mt-4`}>{sub}</p>
+                <div className="flex items-stretch mt-8 mb-10">
                   <div
                     className={`${rajdhani.className} flex items-center bg-white text-navy uppercase tracking-[0.22em] text-xs sm:text-sm font-bold pl-5 pr-7 py-2.5`}
                     style={{ clipPath: 'polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%)' }}
                   >
                     Training Methodology
-                  </div>
-                  <div
-                    className={`${kanit.className} -ml-3 flex items-center bg-orange text-white uppercase tracking-wider text-sm sm:text-base pl-6 pr-6 py-2.5`}
-                    style={{ clipPath: 'polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%)' }}
-                  >
-                    {program.ageGroup}
                   </div>
                   <div className="ml-4 flex-1 self-center flex flex-col gap-1">
                     <div className="h-0.5 bg-orange/70" />

@@ -313,6 +313,16 @@ export default function MorningSkateAdminPage() {
                   </section>
                 );
               })}
+
+              {/* big add card at the end of the list */}
+              <button
+                type="button"
+                onClick={addBlock}
+                className="min-h-[12rem] border-2 border-dashed border-slate-300 hover:border-orange hover:bg-white text-slate-500 hover:text-orange flex flex-col items-center justify-center gap-2 transition"
+              >
+                <span className="font-display font-black text-5xl leading-none">+</span>
+                <span className="font-bold uppercase tracking-wider text-sm">Add another block</span>
+              </button>
             </div>
 
             {/* sticky action bar */}

@@ -4,7 +4,7 @@
 export const MORNING_SKATE_LIVE = true;
 
 // Show a "Morning Skate" link in the top navigation menu. The page itself stays live at /morning-skate either way.
-export const MORNING_SKATE_IN_NAV = false;
+export const MORNING_SKATE_IN_NAV = true;
 
 // Ontario HST, added on top of the program price at checkout (and shown as its own line on the Stripe invoice).
 export const HST_RATE = 0.13;

@@ -38,7 +38,7 @@ export const morningSkatePrograms: MorningSkateProgram[] = [
     trainingDays: 'Monday / Wednesday',
     weekdays: [1, 3],
     sessionTime: '7:15 AM – 8:15 AM',
-    priceCad: 1.00,
+    priceCad: 299.99,
     pillars: [
       { title: 'Foundations of Flow', description: 'Skating, edgework, puck handling, passing and shooting through continuous movement.' },
       { title: 'Transitions & Regroups', description: 'Puck support, passing combinations, timing, spacing and transitioning from defence to offence with speed.' },

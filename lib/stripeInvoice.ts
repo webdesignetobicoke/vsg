@@ -29,6 +29,17 @@ async function stripe<T = any>(key: string, method: 'GET' | 'POST', path: string
   return json;
 }
 
+// Finds (or creates once) the 13% HST tax rate used on invoices.
+async function hstRate(key: string): Promise<string | undefined> {
+  const list = await stripe(key, 'GET', '/tax_rates', { active: 'true', limit: 100 });
+  const found = list.data?.find((r: any) => r.display_name === 'HST' && Number(r.percentage) === 13 && !r.inclusive);
+  if (found) return found.id;
+  const created = await stripe(key, 'POST', '/tax_rates', {
+    display_name: 'HST', percentage: '13', inclusive: 'false', country: 'CA', jurisdiction: 'ON',
+  }, 'tax-rate-hst-13');
+  return created.id;
+}
+
 export type InvoiceInfo = { number?: string; pdf?: string; url?: string };
 
 // `pi` is the PaymentIntent from the webhook event. Never throws: returns null if anything fails (caller still sends the email).
@@ -61,12 +72,16 @@ export async function ensurePaidInvoice(key: string, pi: any): Promise<InvoiceIn
       id = created.id as string;
       let invoice = await stripe(key, 'GET', `/invoices/${id}`);
       if (invoice.status === 'draft') {
+        // the item is the pre-tax price; Stripe adds the HST line so the invoice total equals what was charged
+        const subtotal = Number(m.subtotal_cents);
+        const taxRate = subtotal && subtotal !== fresh.amount ? await hstRate(key) : undefined;
         await stripe(
           key, 'POST', '/invoiceitems',
           {
             customer: customer.id,
             invoice: id,
-            amount: fresh.amount,
+            amount: taxRate ? subtotal : fresh.amount,
+            ...(taxRate ? { 'tax_rates[0]': taxRate } : {}),
             currency: fresh.currency,
             description: fresh.description ?? 'Morning Skate Hockey',
           },

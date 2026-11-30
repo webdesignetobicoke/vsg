@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { blockTime, morningSkatePrograms, formatDay, formatShort, type MorningSkateBlock } from '@/content/morningSkate';
+import { blockTime, morningSkatePrograms, priceWithHst, formatDay, formatShort, type MorningSkateBlock } from '@/content/morningSkate';
 import MorningSkatePayment from '@/components/MorningSkatePayment';
 
 // Step-by-step (carousel style) version of the Morning Skate registration form.
@@ -107,7 +107,7 @@ export default function MorningSkateRegistrationSteps({ fontClassName, blocks }:
             <div className="h-full border border-white/20 bg-white/[0.03] p-5 transition peer-checked:border-orange peer-checked:bg-orange/10 peer-focus-visible:ring-2 peer-focus-visible:ring-orange hover:border-white/50">
               <div className="flex items-baseline justify-between gap-3">
                 <span className={`${fontClassName} font-bold text-3xl`}>{p.ageGroup}</span>
-                <span className="text-orange font-bold text-xl">${p.priceCad.toFixed(2)}</span>
+                <span className="text-orange font-bold text-xl">${p.priceCad.toFixed(2)} <span className="text-xs font-normal text-white/60">+ HST</span></span>
               </div>
               <div className="text-white/70 text-sm mt-2 leading-relaxed">
                 {p.sessions} sessions · {p.trainingDays.split(' / ').map((d) => d.slice(0, 3)).join(' / ')}
@@ -260,7 +260,7 @@ export default function MorningSkateRegistrationSteps({ fontClassName, blocks }:
           <span className={`${fontClassName} font-bold text-2xl`}>
             {program ? (
               <>
-                <span className="text-orange">${program.priceCad.toFixed(2)}</span> <span className="text-base">CAD</span>
+                <span className="text-orange">${priceWithHst(program.priceCad).total.toFixed(2)}</span> <span className="text-base">CAD incl. 13% HST</span>
               </>
             ) : (
               '—'

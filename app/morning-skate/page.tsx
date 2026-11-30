@@ -219,7 +219,7 @@ export default async function MorningSkatePage({ searchParams }: { searchParams:
                   </div>
                   <div className="text-right">
                     <div className={`${kanit.className} leading-none text-4xl sm:text-5xl`}>${program.priceCad.toFixed(2)}</div>
-                    <div className={`${rajdhani.className} uppercase tracking-[0.2em] text-white/60 text-xs mt-1`}>per block</div>
+                    <div className={`${rajdhani.className} uppercase tracking-[0.2em] text-white/60 text-xs mt-1`}>per block + HST</div>
                   </div>
                 </div>
 

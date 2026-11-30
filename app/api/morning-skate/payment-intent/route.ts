@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { MORNING_SKATE_LIVE, morningSkatePrograms } from '@/content/morningSkate';
+import { MORNING_SKATE_LIVE, morningSkatePrograms, priceWithHst } from '@/content/morningSkate';
 import { readBlocks } from '@/lib/skateStore';
 
 // Creates a Stripe PaymentIntent for one Morning Skate block; the card form on the page confirms it.
@@ -30,8 +30,9 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Online payment is not available yet. Please check back soon.' }, { status: 503 });
   }
 
+  const price = priceWithHst(program.priceCad);
   const params = new URLSearchParams({
-    amount: String(Math.round(program.priceCad * 100)),
+    amount: String(price.totalCents),
     currency: 'cad',
     description: `Morning Skate Hockey ${program.ageGroup}${block ? ` – ${block.label}` : ''}`,
     'automatic_payment_methods[enabled]': 'true',
@@ -47,6 +48,8 @@ export async function POST(request: NextRequest) {
     emergency_name: body.emergencyName,
     emergency_phone: body.emergencyPhone,
     medical: body.medical,
+    subtotal_cents: String(price.subtotalCents),
+    tax_cents: String(price.taxCents),
     age_group: program.ageGroup,
     block: block?.label ?? '',
     waiver_accepted: 'true',

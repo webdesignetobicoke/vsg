@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { loadStripe } from '@stripe/stripe-js';
 import { Elements, PaymentElement, useElements, useStripe } from '@stripe/react-stripe-js';
-import { morningSkatePrograms } from '@/content/morningSkate';
+import { morningSkatePrograms, priceWithHst } from '@/content/morningSkate';
 
 const publishableKey = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY;
 const stripePromise = publishableKey ? loadStripe(publishableKey) : null;
@@ -54,7 +54,7 @@ export default function MorningSkatePayment({ fontClassName, details, blockLabel
   const [clientSecret, setClientSecret] = useState('');
   const [error, setError] = useState('');
   const program = morningSkatePrograms.find((p) => p.id === details.programId);
-  const price = (program?.priceCad ?? 0).toFixed(2);
+  const price = priceWithHst(program?.priceCad ?? 0).total.toFixed(2);
 
   useEffect(() => {
     if (!stripePromise) return;

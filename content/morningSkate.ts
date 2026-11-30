@@ -6,6 +6,14 @@ export const MORNING_SKATE_LIVE = true;
 // Show a "Morning Skate" link in the top navigation menu. The page itself stays live at /morning-skate either way.
 export const MORNING_SKATE_IN_NAV = false;
 
+// Ontario HST, added on top of the program price at checkout (and shown as its own line on the Stripe invoice).
+export const HST_RATE = 0.13;
+export function priceWithHst(priceCad: number) {
+  const subtotalCents = Math.round(priceCad * 100);
+  const taxCents = Math.round(subtotalCents * HST_RATE);
+  return { subtotalCents, taxCents, totalCents: subtotalCents + taxCents, total: (subtotalCents + taxCents) / 100 };
+}
+
 export type MorningSkateProgram = {
   id: string; // used by the registration form and payment API
   ageGroup: string;

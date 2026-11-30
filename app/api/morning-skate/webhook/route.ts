@@ -3,7 +3,7 @@ import { createHmac, timingSafeEqual } from 'crypto';
 import nodemailer from 'nodemailer';
 import { location, morningSkatePrograms, formatDay } from '@/content/morningSkate';
 import { readBlocks } from '@/lib/skateStore';
-import { ensurePaidInvoice } from '@/lib/stripeInvoice';
+import { ensurePaidInvoice, sendStripeInvoiceEmail } from '@/lib/stripeInvoice';
 import { registrationToMichael, registrationToParent } from '@/lib/emailTemplate';
 
 // Stripe calls this after a Morning Skate payment succeeds. We email Michael the registration.
@@ -97,6 +97,11 @@ export async function POST(request: NextRequest) {
     const program = morningSkatePrograms.find((p) => p.ageGroup === m.age_group);
     const block = (await readBlocks().catch(() => [])).find((b) => b.label === m.block);
     const invoice = await ensurePaidInvoice(stripeKey, pi); // null if it failed – the email still goes out
+    // Stripe emails the invoice itself; only if that fails do we send our own confirmation instead
+    if (invoice && (await sendStripeInvoiceEmail(stripeKey, pi))) {
+      await mark('receipt_sent');
+      return NextResponse.json({ received: true });
+    }
     const html = registrationToParent({
       invoice,
       guardian: m.guardian_name, player: m.player_name, ageGroup: m.age_group, block: m.block,

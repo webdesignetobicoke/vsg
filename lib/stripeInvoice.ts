@@ -50,7 +50,8 @@ export async function ensurePaidInvoice(key: string, pi: any): Promise<InvoiceIn
         key, 'POST', '/invoices',
         {
           customer: customer.id,
-          collection_method: 'charge_automatically',
+          collection_method: 'send_invoice', // lets Stripe email it
+          days_until_due: 1,
           auto_advance: 'false',
           description: `Player: ${m.player_name ?? ''}`,
           metadata: { payment_intent: pi.id },
@@ -84,5 +85,19 @@ export async function ensurePaidInvoice(key: string, pi: any): Promise<InvoiceIn
   } catch (err) {
     console.error('Morning Skate webhook: invoice creation failed', err);
     return null;
+  }
+}
+
+// Asks Stripe to email the invoice to the customer. Returns true if Stripe accepted it.
+export async function sendStripeInvoiceEmail(key: string, pi: any): Promise<boolean> {
+  try {
+    const fresh = await stripe(key, 'GET', `/payment_intents/${pi.id}`);
+    const id: string | undefined = fresh.metadata?.invoice_id;
+    if (!id) return false;
+    await stripe(key, 'POST', `/invoices/${id}/send`, {}, `invoice-send-${pi.id}`);
+    return true;
+  } catch (err) {
+    console.error('Morning Skate webhook: Stripe invoice email failed', err);
+    return false;
   }
 }

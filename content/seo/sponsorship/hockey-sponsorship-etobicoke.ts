@@ -13,6 +13,8 @@ const page: LandingPageContent = {
     'Hockey sponsorship Etobicoke families notice starts close to home, and so do we. Villani Sports Group is based in Etobicoke, and we spend our weeks in the same rinks as the families local businesses want to reach. We also run Morning Skate, our early-morning development program for competitive U10–U13 players at Canlan Etobicoke on Martin Grove Road.',
     'If you run a business in Etobicoke and want to support local hockey in a way that also grows your business, this page explains how VSG can help, and why a structured approach usually beats a one-off team sponsorship.',
   ],
+  // Add the YouTube ID (the part after watch?v=) and upload date to show the video.
+  video: { youtubeId: undefined, title: "Hockey sponsorship in Etobicoke", description: "How Etobicoke businesses can sponsor local hockey through one organized program." },
   sections: [
     {
       heading: 'Hockey Sponsorship Etobicoke Families Will Remember',
@@ -52,6 +54,30 @@ const page: LandingPageContent = {
     },
     {
       heading: 'Getting Started',
+      visuals: [
+        {
+          "type": "steps",
+          "title": "How sponsoring through VSG works",
+          "steps": [
+            {
+              "title": "Start a conversation",
+              "text": "Tell us about your business, the communities you serve and your goals."
+            },
+            {
+              "title": "Confirm what is open",
+              "text": "We confirm which platforms and categories are available."
+            },
+            {
+              "title": "Choose a tier",
+              "text": "We recommend a tier and walk you through rights, activation and reporting."
+            },
+            {
+              "title": "Sign one agreement",
+              "text": "Contracting and renewals are handled centrally."
+            }
+          ]
+        },
+      ],
       paragraphs: [
         'Tell us about your business, where your customers are and what you would like sponsorship to achieve. We will let you know which local platforms and categories are available, recommend a tier, and explain exactly what is included before you commit.',
         'There is no obligation in that first conversation. If hockey is not the right fit for your business, we will tell you.',

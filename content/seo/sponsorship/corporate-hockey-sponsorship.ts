@@ -13,6 +13,8 @@ const page: LandingPageContent = {
     'Corporate sponsorship decisions get made in boardrooms, not dressing rooms. A national or regional brand needs scale, protection and proof before it commits, and for years grassroots and junior hockey struggled to offer any of the three. Most opportunities came one team at a time, with inconsistent assets and little reporting.',
     'Villani Sports Group was created to give corporate sponsors a better option. We aggregate Junior A leagues and large minor hockey associations into centralized, sponsor-ready platforms, so a brand can invest in Canadian hockey at a meaningful scale with one contract, one rate card and one standard of delivery.',
   ],
+  // Add the YouTube ID (the part after watch?v=) and upload date to show the video.
+  video: { youtubeId: undefined, title: "Corporate hockey sponsorship", description: "How corporate partners reach hockey families at platform scale with VSG." },
   sections: [
     {
       heading: 'What Corporate Sponsors Now Expect',
@@ -37,11 +39,35 @@ const page: LandingPageContent = {
       heading: 'Corporate Sponsorship Sales, Led by Experience',
       paragraphs: [
         'VSG’s approach to corporate sponsorship sales is founder-led. Outreach comes from senior people speaking directly with decision-makers at regional and national brands, not from junior sales staff or volunteers.',
-        'Founder Michael Villani previously served as National Sales Director at Carlsberg Group and worked on partnerships with properties including the Canadian Hockey League, the Ontario Hockey League, the Memorial Cup, Toronto FC and Canada Soccer. He also played junior hockey and remains active in the game as a minor hockey coach.',
+        'The team behind VSG brings national sales leadership from a major consumer brand and partnership experience with properties including the Canadian Hockey League, the Ontario Hockey League, the Memorial Cup, Toronto FC and Canada Soccer, along with a lifelong connection to the game as junior players and minor hockey coaches. Sponsors deal directly with that team.',
       ],
     },
     {
       heading: 'How a Corporate Partnership Runs',
+      visuals: [
+        {
+          "type": "table",
+          "title": "What your stakeholders see",
+          "columns": [
+            "Team",
+            "What they get"
+          ],
+          "rows": [
+            [
+              "Procurement",
+              "One supplier and one contract"
+            ],
+            [
+              "Marketing",
+              "A defined set of assets and a reporting schedule"
+            ],
+            [
+              "Leadership",
+              "A partnership that can be evaluated, renewed and expanded on its merits"
+            ]
+          ]
+        },
+      ],
       paragraphs: [
         'Once a partnership is signed, VSG stays involved for the full term. We govern activation standards, coordinate delivery across participating teams and venues, and provide consistent reporting so your team can evaluate performance the same way every season.',
         'Partnerships are structured for the long term. VSG prioritizes multi-year agreements and structured renewals, allowing sponsors to grow with the platform as new leagues and associations join.',

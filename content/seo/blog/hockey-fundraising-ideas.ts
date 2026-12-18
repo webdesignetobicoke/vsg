@@ -14,6 +14,8 @@ const article: ArticleContent = {
     'Ice time, tournaments, travel, team apparel and equipment all add up, and in minor hockey the gap between what registration covers and what a season costs usually lands on parents. That is why team managers and association boards spend so much time searching for hockey fundraising ideas that raise real money without burning out the same handful of volunteers.',
     'The ideas below are organized into three groups: quick wins that any team can run, bigger events that take planning, and ongoing programs that raise money in the background. At the end, we look at how minor hockey fundraising and corporate sponsorship differ, and when it makes sense to move from one to the other.',
   ],
+  // Add the YouTube ID (the part after watch?v=) and upload date to show the video.
+  video: { youtubeId: undefined, title: "Hockey fundraising ideas that work", description: "Practical fundraising ideas for minor hockey teams and associations, and when to move to sponsorship." },
   sections: [
     {
       heading: 'Quick Hockey Fundraising Ideas for Any Team',
@@ -87,6 +89,39 @@ const article: ArticleContent = {
     },
     {
       heading: 'Minor Hockey Fundraising vs Sponsorship',
+      visuals: [
+        {
+          "type": "table",
+          "title": "Fundraising vs sponsorship at a glance",
+          "columns": [
+            "",
+            "Fundraising",
+            "Sponsorship"
+          ],
+          "rows": [
+            [
+              "Who pays",
+              "Families and the community",
+              "A business"
+            ],
+            [
+              "What they get",
+              "A product, an event or a good feeling",
+              "Defined rights: visibility, recognition, category exclusivity"
+            ],
+            [
+              "Who does the work",
+              "Families and volunteers",
+              "Volunteers, or a central sponsorship team"
+            ],
+            [
+              "Best for",
+              "Single teams and short-term goals",
+              "Associations and leagues seeking multi-year support"
+            ]
+          ]
+        },
+      ],
       paragraphs: [
         'Minor hockey fundraising and sponsorship are often treated as the same thing, but they are different. Fundraising asks families and the community for money through events and sales. Sponsorship exchanges defined rights, such as visibility, recognition and category exclusivity, for an investment from a business.',
         'For a single team, small sponsorships from local businesses are a natural add-on to fundraising. For a league or association, a professional sponsorship program can do much more. It can bring in larger, multi-year commitments from regional and national brands, reduce how much families need to fundraise, and take the selling burden off volunteers.',
@@ -96,6 +131,34 @@ const article: ArticleContent = {
     },
     {
       heading: 'Planning Your Season',
+      visuals: [
+        {
+          "type": "steps",
+          "title": "A simple fundraising season plan",
+          "steps": [
+            {
+              "title": "September: set the plan",
+              "text": "Map the calendar, set a target for each effort and share it with families."
+            },
+            {
+              "title": "Fall: run the big event",
+              "text": "Hold your main event when families have the most energy, away from tryouts and holiday tournaments."
+            },
+            {
+              "title": "Winter: keep it light",
+              "text": "Avoid clashing with playoffs. Ongoing programs can keep running in the background."
+            },
+            {
+              "title": "Spring: lighter efforts",
+              "text": "Use simple, low-effort fundraisers to close any gap."
+            },
+            {
+              "title": "Season end: report back",
+              "text": "Share what was raised and how it was spent, so families are willing to help again."
+            }
+          ]
+        },
+      ],
       paragraphs: [
         'Map your fundraising calendar at the start of the season. Put the big event where families have the most energy, often in the fall, and keep spring for lighter efforts. Avoid clashing with tryouts, playoffs and holiday tournaments, when families already have little time to spare.',
         'Communicate the plan to families early. When parents know in September that there will be one tournament, one product sale and one spring event, with a clear target for each, participation goes up and last-minute requests go down.',

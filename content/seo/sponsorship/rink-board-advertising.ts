@@ -13,6 +13,8 @@ const page: LandingPageContent = {
     'Rink board advertising is one of the most recognizable forms of hockey marketing. Every shift, every faceoff and every photo from the stands carries the boards in the background. For local businesses in Toronto and Etobicoke, a board can be the first step into the hockey community.',
     'On its own, though, a single board in a single arena has limits. Villani Sports Group helps brands think bigger: building rink and arena visibility into league- and association-wide sponsorship programs that add category exclusivity, activation and reporting to the placement itself.',
   ],
+  // Add the YouTube ID (the part after watch?v=) and upload date to show the video.
+  video: { youtubeId: undefined, title: "Rink board advertising", description: "How to make rink board advertising work, and where it falls short on its own." },
   sections: [
     {
       heading: 'What Rink Board Advertising Does Well',
@@ -24,6 +26,39 @@ const page: LandingPageContent = {
     },
     {
       heading: 'Where Hockey Rink Advertising Falls Short',
+      visuals: [
+        {
+          "type": "table",
+          "title": "Arena-by-arena boards vs boards inside a VSG program",
+          "columns": [
+            "",
+            "Arena by arena",
+            "Inside a VSG program"
+          ],
+          "rows": [
+            [
+              "Pricing",
+              "Varies from building to building",
+              "One rate card"
+            ],
+            [
+              "Competitors",
+              "Can buy the next board over",
+              "One sponsor per category"
+            ],
+            [
+              "Reporting",
+              "Little or none",
+              "Standardized reporting"
+            ],
+            [
+              "Agreements",
+              "A patchwork of contracts",
+              "One agreement"
+            ]
+          ]
+        },
+      ],
       paragraphs: [
         'Traditional hockey rink advertising is usually sold arena by arena or team by team. That creates three common problems for sponsors: inconsistent pricing from one building to the next, no protection from competitors on the next board over, and little or no reporting on what the placement delivered.',
         'For brands that want reach across a city or region, managing a patchwork of separate arena board advertising agreements quickly becomes more work than it is worth.',

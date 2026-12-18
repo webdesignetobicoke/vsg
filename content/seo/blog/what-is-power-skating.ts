@@ -1,4 +1,5 @@
 import type { ArticleContent } from '@/lib/seo';
+import { morningSkatePrograms } from '@/content/morningSkate';
 import { related } from '@/content/seo/links';
 
 const article: ArticleContent = {
@@ -14,6 +15,8 @@ const article: ArticleContent = {
     'What is power skating? Ask ten hockey parents and you may get ten answers, from “skating lessons for hockey players” to “the drills where they do crossovers for an hour”. Both are partly right. Power skating is focused instruction in the mechanics of skating for hockey: how to push, glide, turn, stop and change direction with maximum speed and minimum wasted energy.',
     'Skating is the foundation of everything else in hockey, and it is also the skill that is hardest to fix later. A player who skates well gets to loose pucks first, has more time with the puck and can recover when a play goes wrong. That is why power skating for hockey is one of the most common forms of off-team training in Canada, and why parents in Toronto and across the GTA often ask whether their child needs it.',
   ],
+  // Add the YouTube ID (the part after watch?v=) and upload date to show the video.
+  video: { youtubeId: undefined, title: "What is power skating?", description: "What power skating is, the core skating skills it builds and how to choose a program." },
   sections: [
     {
       heading: 'What Is Power Skating, Exactly?',
@@ -25,6 +28,38 @@ const article: ArticleContent = {
     },
     {
       heading: 'The Core Skills of Power Skating',
+      visuals: [
+        {
+          "type": "steps",
+          "title": "The six core skills",
+          "steps": [
+            {
+              "title": "Stance and balance",
+              "text": "Knee bend and posture, the base of every other skill."
+            },
+            {
+              "title": "Forward stride",
+              "text": "Full extension and recovery for speed."
+            },
+            {
+              "title": "Edges",
+              "text": "Inside and outside edges for control and agility."
+            },
+            {
+              "title": "Crossovers and turns",
+              "text": "Keeping speed through curves and tight turns."
+            },
+            {
+              "title": "Starts, stops and transitions",
+              "text": "Explosive first steps and quick changes of direction."
+            },
+            {
+              "title": "Backward skating",
+              "text": "Backward strides and pivots, essential for defence."
+            }
+          ]
+        },
+      ],
       paragraphs: [
         'Programs use different names and drills, but most cover the same core skills.',
       ],
@@ -79,6 +114,13 @@ const article: ArticleContent = {
     },
     {
       heading: 'How to Choose a Power Skating Program',
+      visuals: [
+        {
+          "type": "callout",
+          "title": "Tip: watch before you register",
+          "text": "Watch part of a session. Count how much time players spend moving versus waiting, and how often instructors give individual feedback."
+        },
+      ],
       paragraphs: [
         'Power skating in Toronto ranges from private lessons to large group programs, and prices, schedules and quality vary widely. Watching part of a session before you register is one of the best ways to judge a program: look at how much time players spend moving versus waiting, and how often instructors give individual feedback. When comparing options, ask:',
       ],
@@ -92,6 +134,15 @@ const article: ArticleContent = {
     },
     {
       heading: 'Where Morning Skate Fits',
+      visuals: [
+        {
+          type: 'table',
+          title: 'Morning Skate at Canlan Etobicoke',
+          columns: ['Age group', 'Days', 'Time', 'Sessions per block', 'Price per block'],
+          rows: morningSkatePrograms.map((p) => [p.ageGroup, p.trainingDays, p.sessionTime, String(p.sessions), `$${p.priceCad.toFixed(2)} + HST`]),
+          note: '60-minute sessions, 12–15 skaters, Select, A, AA and AAA. 1120 Martin Grove Road, Etobicoke.',
+        },
+      ],
       paragraphs: [
         'Morning Skate, the early-morning development program from Villani Sports Group, is not a stand-alone power skating program. Skating and edgework are built into every session, though, as part of our first development pillar, Foundations of Flow, and carried through transitions, odd-man rushes and battles.',
         'Sessions run in two-week blocks at Canlan Etobicoke for competitive U10–U13 players at the Select, A, AA and AAA levels, in groups of 12–15 skaters. If you want your child’s skating to improve in a game-speed context alongside puck skills and decision-making, Morning Skate is worth a look.',

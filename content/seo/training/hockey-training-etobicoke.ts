@@ -13,6 +13,8 @@ const page: LandingPageContent = {
     'If you have typed “hockey training near me” from a kitchen in Etobicoke, you probably want three things: a rink you can reach before school, a group small enough that your child gets real repetitions, and a plan that goes beyond skating laps. Morning Skate, the player development program from Villani Sports Group, was built around exactly that.',
     'We run youth hockey training in Etobicoke for competitive U10–U13 players in Select, A, AA and AAA. Every block lasts two weeks, every session is 60 minutes, and groups are capped at 12–15 skaters. Sessions take place at Canlan Etobicoke on Martin Grove Road, so for many west-end families the drive is shorter than the trip to their regular practice.',
   ],
+  // Add the YouTube ID (the part after watch?v=) and upload date to show the video.
+  video: { youtubeId: undefined, title: "Hockey training in Etobicoke", description: "A look inside Morning Skate, early-morning hockey training at Canlan Etobicoke for U10–U13 players." },
   sections: [
     {
       heading: 'Hockey Training Near Me: Why an Etobicoke Rink Matters',
@@ -51,6 +53,30 @@ const page: LandingPageContent = {
     },
     {
       heading: 'How to Register',
+      visuals: [
+        {
+          "type": "steps",
+          "title": "Registering in four steps",
+          "steps": [
+            {
+              "title": "Choose a block",
+              "text": "Pick your age group and a two-week block on the Morning Skate page."
+            },
+            {
+              "title": "Complete the player form",
+              "text": "Add your player’s details and level."
+            },
+            {
+              "title": "Pay securely",
+              "text": "Prices are per block, with HST added at checkout."
+            },
+            {
+              "title": "Spot reserved",
+              "text": "Your place is held once payment is complete."
+            }
+          ]
+        },
+      ],
       paragraphs: [
         'Registration happens online on the Morning Skate page. Choose your age group and block, complete the player form and pay securely. Your spot is reserved once payment is complete. Prices are listed per block, with HST added at checkout. Blocks marked “registration opens soon” are visible ahead of time so you can plan.',
         'Because groups are capped, popular blocks can fill. If the block you want is full, check the next one, since new dates are added through the season.',

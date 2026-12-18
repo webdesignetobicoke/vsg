@@ -4,7 +4,8 @@ import CtaBanner from '@/components/CtaBanner';
 import JsonLd from '@/components/seo/JsonLd';
 import MorningSkateFacts from '@/components/seo/MorningSkateFacts';
 import { FaqList, Paragraphs, RelatedPages, SectionBody } from '@/components/seo/ContentBlocks';
-import { breadcrumbSchema, faqSchema, serviceSchema, type LandingPageContent } from '@/lib/seo';
+import { breadcrumbSchema, faqSchema, serviceSchema, videoSchema, type LandingPageContent } from '@/lib/seo';
+import { VideoEmbed } from '@/components/seo/Visuals';
 
 export default function SeoLandingPage({ page }: { page: LandingPageContent }) {
   const isTraining = !!page.showMorningSkateFacts;
@@ -18,6 +19,7 @@ export default function SeoLandingPage({ page }: { page: LandingPageContent }) {
           ]),
           serviceSchema(page),
           faqSchema(page.faqs),
+          videoSchema(page.video, page.path),
         ]}
       />
 
@@ -33,6 +35,7 @@ export default function SeoLandingPage({ page }: { page: LandingPageContent }) {
         <div className={`max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 ${isTraining ? 'grid lg:grid-cols-[1fr_360px] gap-12 items-start' : ''}`}>
           <div className={`space-y-6 ${isTraining ? '' : 'max-w-3xl'}`}>
             <Paragraphs items={page.intro} className="text-gray-700 text-lg md:text-xl leading-relaxed" />
+            <VideoEmbed video={page.video} />
           </div>
           {isTraining && <MorningSkateFacts />}
         </div>

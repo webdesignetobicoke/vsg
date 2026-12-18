@@ -18,9 +18,40 @@ const article: ArticleContent = {
     'Junior A hockey sits in the middle of the Canadian hockey pathway. It is a step above Junior B and minor hockey, and a step below major junior leagues such as the Ontario Hockey League. For many players, it is the route to NCAA or U SPORTS university hockey. For many communities, it is the best hockey they can watch live, every week, in their own arena.',
     'Ontario has more junior hockey than any other province, which also makes it the most confusing. This guide explains the leagues, the age rules, how ontario junior a hockey fits into the wider system and what it offers to fans, families and sponsors.',
   ],
+  // Add the YouTube ID (the part after watch?v=) and upload date to show the video.
+  video: { youtubeId: undefined, title: "Junior A hockey in Ontario", description: "How Junior A hockey works in Ontario: the pathway, the leagues and why it matters to communities." },
   sections: [
     {
       heading: 'Where Junior A Hockey Fits in the Pathway',
+      visuals: [
+        {
+          "type": "table",
+          "title": "Canada’s junior hockey tiers",
+          "columns": [
+            "Tier",
+            "Examples",
+            "Typical ages"
+          ],
+          "rows": [
+            [
+              "Major junior",
+              "Canadian Hockey League, including the OHL",
+              "16–20"
+            ],
+            [
+              "Junior A",
+              "Leagues in the Canadian Junior Hockey League, such as the OJHL",
+              "16–20"
+            ],
+            [
+              "Junior B and lower",
+              "Local, development-focused leagues",
+              "16–20"
+            ]
+          ],
+          "note": "Ages are general and measured by birth year; some players start at 15 under special rules. TODO: verify current age rules."
+        },
+      ],
       paragraphs: [
         'After U18 minor hockey, players who want to keep playing competitively typically move into junior hockey. Canada’s junior system has several tiers.',
       ],
@@ -41,6 +72,34 @@ const article: ArticleContent = {
     },
     {
       heading: 'Junior A Hockey Ontario: The Leagues',
+      visuals: [
+        {
+          "type": "table",
+          "title": "Ontario’s Junior A leagues",
+          "columns": [
+            "League",
+            "Region"
+          ],
+          "rows": [
+            [
+              "Ontario Junior Hockey League (OJHL)",
+              "Greater Toronto Area and central Ontario"
+            ],
+            [
+              "Northern Ontario Junior Hockey League (NOJHL)",
+              "Northern Ontario"
+            ],
+            [
+              "Central Canada Hockey League (CCHL)",
+              "Eastern Ontario, including Ottawa"
+            ],
+            [
+              "Superior International Junior Hockey League (SIJHL)",
+              "Northwestern Ontario"
+            ]
+          ]
+        },
+      ],
       paragraphs: [
         'Because Ontario is so large, junior a hockey ontario is split across several regional leagues, each with its own governing branch.',
       ],

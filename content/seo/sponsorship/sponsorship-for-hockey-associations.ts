@@ -13,6 +13,8 @@ const page: LandingPageContent = {
     'Sponsorship sales are one of the hardest jobs in hockey. Volunteers and staff are expected to find sponsors, set prices, write agreements, deliver what was promised and report back, often with no commercial training and very little time. The result is inconsistent pricing, overlapping sponsors and revenue that swings from season to season.',
     'Villani Sports Group takes that job off your plate. We work with Junior A leagues and large minor hockey associations to package their sponsorship into a centralized, sponsor-ready platform, then sell, contract, service and renew it on their behalf.',
   ],
+  // Add the YouTube ID (the part after watch?v=) and upload date to show the video.
+  video: { youtubeId: undefined, title: "Sponsorship for hockey associations", description: "How VSG runs sponsorship sales for hockey associations and leagues." },
   sections: [
     {
       heading: 'Why Traditional Sponsorship Sales Break Down',
@@ -28,6 +30,34 @@ const page: LandingPageContent = {
     },
     {
       heading: 'How VSG Runs Your Sponsorship Sales',
+      visuals: [
+        {
+          "type": "table",
+          "title": "Who does what",
+          "columns": [
+            "VSG handles",
+            "Your organization keeps"
+          ],
+          "rows": [
+            [
+              "Sponsorship strategy and sales",
+              "Hockey operations, rules and governance"
+            ],
+            [
+              "Pricing and category governance",
+              "Scheduling, competition and discipline"
+            ],
+            [
+              "Contracting and renewals",
+              "Team, league and association branding"
+            ],
+            [
+              "Reporting and sponsor servicing",
+              "Community, member and stakeholder relationships"
+            ]
+          ]
+        },
+      ],
       paragraphs: [
         'VSG is responsible for aggregated sponsorship strategy and sales, sponsorship pricing and category governance, sponsor contracting and renewals, centralized reporting and performance review, and activation frameworks and sponsor servicing.',
         'In practice, that means your board sets the direction and approves the framework, and VSG does the selling. Sponsors deal with one professional counterpart, your volunteers stop fielding sponsorship requests, and every team benefits from the same program.',

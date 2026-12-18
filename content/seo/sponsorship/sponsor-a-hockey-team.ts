@@ -13,6 +13,8 @@ const page: LandingPageContent = {
     'Sports team sponsorship is often where businesses start. Someone on staff has a child on a team, the team needs jerseys or tournament fees, and a logo on the back of a sweater feels like a good way to give back. It is a generous instinct, and it does real good.',
     'If you want more than goodwill from your investment, there is a better structure. Villani Sports Group helps companies sponsor hockey at the league or association level, so one agreement covers many teams, your category is protected, and you get consistent visibility and reporting. This page explains the difference and how to get started.',
   ],
+  // Add the YouTube ID (the part after watch?v=) and upload date to show the video.
+  video: { youtubeId: undefined, title: "How to sponsor a hockey team", description: "How businesses can sponsor a hockey team, or every team in a league, through VSG." },
   sections: [
     {
       heading: 'The Problem with One-Team Sports Team Sponsorship',
@@ -53,6 +55,30 @@ const page: LandingPageContent = {
     },
     {
       heading: 'How to Sponsor a Hockey Team Through VSG',
+      visuals: [
+        {
+          "type": "steps",
+          "title": "How sponsoring through VSG works",
+          "steps": [
+            {
+              "title": "Start a conversation",
+              "text": "Tell us about your business, the communities you serve and your goals."
+            },
+            {
+              "title": "Confirm what is open",
+              "text": "We confirm which platforms and categories are available."
+            },
+            {
+              "title": "Choose a tier",
+              "text": "We recommend a tier and walk you through rights, activation and reporting."
+            },
+            {
+              "title": "Sign one agreement",
+              "text": "Contracting and renewals are handled centrally."
+            }
+          ]
+        },
+      ],
       paragraphs: [
         'Many businesses that start by sponsoring one team find they want to do more once they see the response from families. A platform sponsorship is the natural next step: the same community goodwill, multiplied across every team in the league or association.',
         'Start with a conversation. Tell us about your business, the communities you serve and what you want sponsorship to achieve. We will confirm which platforms and categories are open, recommend a tier, and walk you through the rights, activation and reporting that come with it. From there, contracting and renewals are handled centrally.',

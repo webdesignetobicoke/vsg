@@ -14,6 +14,8 @@ const article: ArticleContent = {
     'If you are building a sponsorship program for a hockey team, league or association, the hardest part is often the blank page. What should a package include? How many tiers should there be? What makes a sponsor say yes, and what makes them come back next season? Looking at examples of sponsorship packages is the fastest way to get started.',
     'This guide walks through what sponsorship packages are, the building blocks inside them and three sample structures at different scales. The examples show tiers and typical inclusions but no prices, because pricing depends on your audience, footprint and market. Treat them as templates to adapt, not rate cards to copy.',
   ],
+  // Add the YouTube ID (the part after watch?v=) and upload date to show the video.
+  video: { youtubeId: undefined, title: "Hockey sponsorship package examples", description: "How hockey sponsorship packages are built at team, association and league level." },
   sections: [
     {
       heading: 'What Are Sponsorship Packages?',
@@ -25,6 +27,38 @@ const article: ArticleContent = {
     },
     {
       heading: 'The Building Blocks of a Hockey Sponsorship Package',
+      visuals: [
+        {
+          "type": "table",
+          "title": "The five building blocks",
+          "columns": [
+            "Block",
+            "What it covers"
+          ],
+          "rows": [
+            [
+              "Visibility",
+              "Jerseys, helmets, rink placements, banners, website and social media"
+            ],
+            [
+              "Recognition",
+              "Announcements, presenting credits, thank-you posts and newsletters"
+            ],
+            [
+              "Category rights",
+              "Exclusive ownership of a category, often the most valuable item"
+            ],
+            [
+              "Activation",
+              "Family offers, sampling, game-night promotions and community initiatives"
+            ],
+            [
+              "Reporting",
+              "Photos, placement lists, audience numbers and a season summary"
+            ]
+          ]
+        },
+      ],
       paragraphs: [
         'Most hockey sponsorship packages combine elements from five groups. You do not need all of them, but strong packages draw on several.',
       ],
@@ -53,6 +87,34 @@ const article: ArticleContent = {
     },
     {
       heading: 'Examples of Sponsorship Packages at Three Scales',
+      visuals: [
+        {
+          "type": "table",
+          "title": "Sample tiers by scale (no prices shown)",
+          "columns": [
+            "Scale",
+            "Sample tiers",
+            "Category exclusivity"
+          ],
+          "rows": [
+            [
+              "Single team",
+              "Team partner, Tournament supporter, Friend of the team",
+              "Optional"
+            ],
+            [
+              "Association",
+              "Presenting partner, Category partner, Program partner, Community partner",
+              "One sponsor per category across every team"
+            ],
+            [
+              "League platform",
+              "Platform partner, Category partner, Supporting partner",
+              "League-wide, in every market"
+            ]
+          ]
+        },
+      ],
       paragraphs: [
         'The right structure depends on who is selling. A single team, a large association and a league each have different audiences and different things to offer. The three sample structures below show how tiers typically change as scale grows.',
       ],

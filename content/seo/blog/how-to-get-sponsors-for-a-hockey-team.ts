@@ -14,9 +14,39 @@ const article: ArticleContent = {
     'Every season, thousands of volunteers across Canada ask the same question: how to get corporate sponsorship for their hockey team. Some succeed with a few phone calls to local businesses. Many end up with a handful of small cheques and a lot of unanswered emails. The difference is rarely luck. It is preparation, a clear offer and follow-through.',
     'This guide is for team managers, association board members and league staff. It covers how to get sponsors for a hockey team step by step, how to secure corporate sponsorship from larger brands, and what to do when your organization outgrows volunteer-led selling.',
   ],
+  // Add the YouTube ID (the part after watch?v=) and upload date to show the video.
+  video: { youtubeId: undefined, title: "How to get sponsors for a hockey team", description: "How to build an offer, find prospects, pitch and keep hockey sponsors year after year." },
   sections: [
     {
       heading: 'How to Get Corporate Sponsorship: Start with Your Offer',
+      visuals: [
+        {
+          "type": "steps",
+          "title": "The sponsorship cycle",
+          "steps": [
+            {
+              "title": "Build your offer",
+              "text": "Decide what you can deliver and put it in a sponsor kit."
+            },
+            {
+              "title": "Find the right prospects",
+              "text": "Start with your network, businesses near the rink and past supporters."
+            },
+            {
+              "title": "Pitch like a partner",
+              "text": "Show how you help the sponsor reach families, not just what you need."
+            },
+            {
+              "title": "Deliver and report",
+              "text": "Deliver everything on time and send a mid-season update and year-end report."
+            },
+            {
+              "title": "Renew early",
+              "text": "Ask for the renewal before the season ends, with a proposal that builds on what worked."
+            }
+          ]
+        },
+      ],
       paragraphs: [
         'Before you contact a single business, be clear about what you are selling. Sponsors do not buy a request for help. They buy access to an audience and an association with something their customers care about.',
       ],
@@ -93,6 +123,13 @@ const article: ArticleContent = {
     },
     {
       heading: 'Deliver, Report and Renew',
+      visuals: [
+        {
+          "type": "callout",
+          "title": "The renewal rule",
+          "text": "Sponsors who feel looked after renew. Sponsors who hear from you only when you need money do not."
+        },
+      ],
       paragraphs: [
         'Getting a sponsor is only half the job. Keeping them is where most programs fall down. Assign one person to own each sponsor relationship. Deliver everything you promised, on time, and keep a record with photos. Send a mid-season update and a year-end report that lists what was delivered.',
         'If something goes wrong, such as a missed post or a misprinted logo, tell the sponsor before they notice and explain how you will fix it. Honesty about small problems builds more trust than a perfect-looking report.',

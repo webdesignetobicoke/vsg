@@ -14,6 +14,8 @@ const article: ArticleContent = {
     'Power skating drills are among the most valuable things a young hockey player can practise. A player who skates well arrives first, recovers faster and has more time with the puck. A player who struggles to skate spends every shift catching up, no matter how good their hands are.',
     'The drills below are suitable for most players aged about 9 to 13 who already skate confidently. They are grouped by skill: stance and balance, forward stride, edges, crossovers and turns, starts and stops, and transitions. Each one includes what to focus on, so parents and volunteer coaches can give useful feedback. Always skate with a coach or supervisor present, wear full equipment, and follow your rink’s rules for public or private ice.',
   ],
+  // Add the YouTube ID (the part after watch?v=) and upload date to show the video.
+  video: { youtubeId: undefined, title: "Power skating drills", description: "Power skating drills for stance, stride, edges, crossovers and transitions." },
   sections: [
     {
       heading: 'Power Skating Drills for Stance and Balance',
@@ -125,6 +127,38 @@ const article: ArticleContent = {
     },
     {
       heading: 'Making Drills Count',
+      visuals: [
+        {
+          "type": "table",
+          "title": "Drill summary",
+          "columns": [
+            "Skill area",
+            "Drills in this article"
+          ],
+          "rows": [
+            [
+              "Stance and balance",
+              "Knee-bend glides, two-foot hops, one-foot balance holds"
+            ],
+            [
+              "Forward stride",
+              "Full-extension strides, stride with stick on knees, crossover starts, resisted strides"
+            ],
+            [
+              "Edge work",
+              "Inside and outside edge glides, C-cuts, slaloms"
+            ],
+            [
+              "Crossovers, turns and stops",
+              "Circle crossovers, tight turns around pylons, one-foot stops, stop and start lines"
+            ],
+            [
+              "Transitions",
+              "Pivot lines, backward stride with C-cuts, Mohawk turns"
+            ]
+          ]
+        },
+      ],
       paragraphs: [
         'Technique comes first. Run each drill slowly until it looks right, then add speed, then add a puck. Short, focused sets work better than long, tired ones; when form breaks down, rest.',
         'Mix the order. Rotating drills keeps players engaged and makes them apply technique in slightly different situations, which helps it stick. A few minutes of edge work at the start of every practice is worth more than one long skating session a month.',

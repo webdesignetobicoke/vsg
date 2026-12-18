@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { ContentSection, FaqItem, RelatedLink } from '@/lib/seo';
+import { VisualBlock } from '@/components/seo/Visuals';
 
 export function Paragraphs({ items, className = 'text-gray-700 text-lg leading-relaxed' }: { items: string[]; className?: string }) {
   return (
@@ -31,6 +32,7 @@ export function SectionBody({ section }: { section: ContentSection }) {
     <div className="space-y-6">
       <Paragraphs items={section.paragraphs} />
       {section.bullets && <Bullets items={section.bullets} />}
+      {section.visuals?.map((v, i) => <VisualBlock key={i} v={v} />)}
       {section.subsections?.map((sub) => (
         <div key={sub.heading} className="space-y-4 pt-2">
           <h3 className="font-display font-bold text-2xl text-navy">{sub.heading}</h3>

@@ -13,9 +13,43 @@ const page: LandingPageContent = {
     'Most brands that look at youth and junior hockey run into the same problem: every team has its own sponsorship packages, its own prices and its own idea of what a sponsor gets. Comparing them is hard, and buying enough of them to matter is harder. Villani Sports Group was set up to fix that.',
     'VSG builds hockey sponsorship packages at the league and association level. Categories, tiers, pricing and exclusivity are defined once and applied across every participating team, so a sponsor buys one package, signs one contract and receives one standard of delivery and reporting.',
   ],
+  // Add the YouTube ID (the part after watch?v=) and upload date to show the video.
+  video: { youtubeId: undefined, title: "Hockey sponsorship packages", description: "How VSG builds sponsorship packages by tier, with category exclusivity and reporting." },
   sections: [
     {
       heading: 'How Our Sponsorship Packages Are Built',
+      visuals: [
+        {
+          "type": "table",
+          "title": "The building blocks of a package",
+          "columns": [
+            "Block",
+            "What it covers"
+          ],
+          "rows": [
+            [
+              "Visibility",
+              "Where the sponsor’s name and logo appear"
+            ],
+            [
+              "Recognition",
+              "Announcements, presenting credits and thank-you posts"
+            ],
+            [
+              "Category rights",
+              "Exclusive ownership of a category"
+            ],
+            [
+              "Activation",
+              "Ways to engage families directly"
+            ],
+            [
+              "Reporting",
+              "A record of what was delivered"
+            ]
+          ]
+        },
+      ],
       paragraphs: [
         'Every VSG package starts with platform and category architecture. Before anything is sold, we work with the league or association to define the sponsorship categories that exist, the tiers available in each, the rights and assets that come with each tier and the exclusivity rules that protect them.',
         'The result is a set of standardized asset bundles: consistent rights, visibility and activation opportunities across all teams and venues on the platform. Sponsors know exactly what they are buying, and leagues know exactly what they have sold.',

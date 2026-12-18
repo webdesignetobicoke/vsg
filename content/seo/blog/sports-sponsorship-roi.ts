@@ -14,6 +14,8 @@ const article: ArticleContent = {
     'Sports sponsorship ROI is the question every marketing team eventually asks: what did we get back? In professional sport, the answer comes with broadcast figures and research reports. In junior and minor hockey, it has too often come down to a few photos and a thank-you card. That gap is one of the biggest reasons brands hesitate to invest in grassroots hockey.',
     'The good news is that hockey sponsorship can deliver real, measurable value, provided it is structured to do so. This article explains the types of return sponsors can expect, how to measure them, and what separates programs that prove their value from those that do not.',
   ],
+  // Add the YouTube ID (the part after watch?v=) and upload date to show the video.
+  video: { youtubeId: undefined, title: "Measuring sports sponsorship ROI", description: "How to measure the return on a hockey sponsorship, from delivery to business outcomes." },
   sections: [
     {
       heading: 'What Sports Sponsorship ROI Really Means',
@@ -53,6 +55,43 @@ const article: ArticleContent = {
     },
     {
       heading: 'How to Measure Sponsorship ROI',
+      visuals: [
+        {
+          "type": "callout",
+          "title": "A simple comparison: cost per family reached",
+          "text": "Cost per family reached = sponsorship investment ÷ number of families who see the sponsor regularly across the season. Compare it with what other channels cost to reach the same households."
+        },
+        {
+          "type": "steps",
+          "title": "Six levels of measurement",
+          "steps": [
+            {
+              "title": "Delivery",
+              "text": "Proof every asset was delivered: photos, dates, locations."
+            },
+            {
+              "title": "Reach",
+              "text": "Players, families and fans exposed across the season."
+            },
+            {
+              "title": "Engagement",
+              "text": "Social reach, event attendance, email opens."
+            },
+            {
+              "title": "Response",
+              "text": "Offer redemptions, codes, visits, bookings or leads."
+            },
+            {
+              "title": "Perception",
+              "text": "Family surveys on awareness and opinion."
+            },
+            {
+              "title": "Business outcomes",
+              "text": "Sales or visits from target areas against a baseline."
+            }
+          ]
+        },
+      ],
       paragraphs: [
         'Keep it proportionate. A small local sponsor does not need a research study, but it does need proof of delivery and at least one measure of response, such as a unique offer code. A larger brand investing across a league should expect a consistent report covering every team and every asset.',
         'One simple way to compare options is cost per family reached across the season. Divide the investment by the number of families who will see the sponsor regularly, then compare that figure with other channels you use to reach the same households. It is not a perfect measure, but it puts hockey sponsorship on the same footing as other media decisions.',

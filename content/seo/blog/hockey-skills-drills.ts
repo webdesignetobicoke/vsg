@@ -14,6 +14,8 @@ const article: ArticleContent = {
     'Hockey skills drills are most useful when they transfer to games. Stickhandling through pylons builds hands, but games are played against opponents, at speed, with teammates moving around you. The ice hockey skills drills below start simple and build towards game-like situations, which is how players between U10 and U13 learn fastest.',
     'They are grouped into five areas: puck handling, passing, shooting, transitions and odd-man play, and battles and small-area games. Each drill includes key coaching points. They suit team practices, extra ice with a few players, or skills sessions run by volunteer coaches. Adjust distances and speed to your players’ level, and always have a coach supervising.',
   ],
+  // Add the YouTube ID (the part after watch?v=) and upload date to show the video.
+  video: { youtubeId: undefined, title: "Hockey skills drills", description: "Hockey skills drills for puck handling, passing, shooting, transition and battles." },
   sections: [
     {
       heading: 'Puck Handling Hockey Skills Drills',
@@ -129,6 +131,38 @@ const article: ArticleContent = {
     },
     {
       heading: 'Coaching Tips for U10–U13',
+      visuals: [
+        {
+          "type": "table",
+          "title": "Drill summary",
+          "columns": [
+            "Skill area",
+            "Drills in this article"
+          ],
+          "rows": [
+            [
+              "Puck handling",
+              "Figure-eight pylons, wide-narrow dekes, toe drags, heads-up handling"
+            ],
+            [
+              "Passing",
+              "Partner passing on the move, give-and-go, saucer passes over a stick, triangle passing"
+            ],
+            [
+              "Shooting",
+              "Quick-release shooting, shooting off the rush, backhand shots in close, net drive and rebound"
+            ],
+            [
+              "Transition and odd-man",
+              "Regroup and attack, 2-on-1 rushes, 3-on-2 rushes"
+            ],
+            [
+              "Battles and small-area games",
+              "Corner 1-on-1, net-front battles, 3-on-3 cross-ice"
+            ]
+          ]
+        },
+      ],
       paragraphs: [
         'Keep lines short and players moving. Every drill should be designed so most players are active at once. Keep explanations short too: show the drill quickly, run it, and correct while it is running.',
         'Use both sides. Young players naturally favour their forehand and their strong side. Build backhand passes, backhand shots and turns in both directions into every practice so weaknesses do not become habits as players move up to faster levels.',

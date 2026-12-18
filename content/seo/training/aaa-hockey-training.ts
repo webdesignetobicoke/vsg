@@ -1,4 +1,5 @@
 import type { LandingPageContent } from '@/lib/seo';
+import { morningSkatePrograms } from '@/content/morningSkate';
 import { related } from '@/content/seo/links';
 
 const page: LandingPageContent = {
@@ -13,6 +14,8 @@ const page: LandingPageContent = {
     'Elite hockey training should feel like the best part of a game: fast, demanding and full of decisions. Morning Skate was designed for players at the Select, A, AA and AAA levels who want more of that during the season, in a setting where every rep counts.',
     'Each block runs over two weeks at Canlan Etobicoke in Toronto’s west end. Groups are capped at 12–15 skaters, sessions are 60 minutes, and the curriculum moves quickly from individual skills into transitions, odd-man situations and battles under pressure.',
   ],
+  // Add the YouTube ID (the part after watch?v=) and upload date to show the video.
+  video: { youtubeId: undefined, title: "AA and AAA hockey training", description: "Small-group training for rep players: transitions, zone entries, odd-man rushes and play under pressure." },
   sections: [
     {
       heading: 'Elite Hockey Training in Toronto, Built for Rep Players',
@@ -44,6 +47,15 @@ const page: LandingPageContent = {
     },
     {
       heading: 'Fitting Training Around a Rep Schedule',
+      visuals: [
+        {
+          type: 'table',
+          title: 'Morning Skate schedule and pricing',
+          columns: ['Age group', 'Days', 'Time', 'Sessions per block', 'Price per block'],
+          rows: morningSkatePrograms.map((p) => [p.ageGroup, p.trainingDays, p.sessionTime, String(p.sessions), `$${p.priceCad.toFixed(2)} + HST`]),
+          note: '60-minute sessions at Canlan Etobicoke, 1120 Martin Grove Road. Groups of 12–15 Select, A, AA and AAA skaters.',
+        },
+      ],
       paragraphs: [
         'AAA and AA families have full calendars. Morning Skate runs early, before school, and each block is booked separately. That means you can choose blocks that sit between tournaments or during lighter weeks, and skip blocks when the team schedule is heavy.',
         'Watch for fatigue. A player coming off a weekend tournament may benefit more from rest than from extra ice. Good development includes recovery, and the flexibility to choose blocks helps families get that balance right.',

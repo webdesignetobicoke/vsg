@@ -14,6 +14,8 @@ const article: ArticleContent = {
     'A youth hockey sponsorship letter is often the first thing a business sees from your team or association. It needs to be short, personal and specific, and it needs to make one clear ask: a conversation. If the business is interested, you follow up with a proposal that explains exactly what they will receive.',
     'This article gives you both. First, a sponsorship letter template written for a minor hockey team that you can copy and adapt. Second, an outline for a corporate sponsorship proposal, which also works as a corporate sponsorship package template or the structure for a short sponsorship deck. Replace everything in square brackets with your own details.',
   ],
+  // Add the YouTube ID (the part after watch?v=) and upload date to show the video.
+  video: { youtubeId: undefined, title: "Writing a hockey sponsorship letter", description: "How to write a youth hockey sponsorship letter and a corporate sponsorship proposal." },
   sections: [
     {
       heading: 'Before You Write: What You Need',
@@ -31,6 +33,30 @@ const article: ArticleContent = {
     },
     {
       heading: 'Youth Hockey Sponsorship Letter Template',
+      visuals: [
+        {
+          "type": "steps",
+          "title": "Send and follow up",
+          "steps": [
+            {
+              "title": "Send the letter",
+              "text": "By email with a personal subject line, or in person with your sponsor kit."
+            },
+            {
+              "title": "Follow up by phone",
+              "text": "Call on the date you named in the letter."
+            },
+            {
+              "title": "Follow up once by email",
+              "text": "A short, friendly note if you have not heard back."
+            },
+            {
+              "title": "Note it for next season",
+              "text": "If there is still no answer, move on and try again next year."
+            }
+          ]
+        },
+      ],
       paragraphs: [
         'A few rules make the letter work. Use the recipient’s name rather than “To whom it may concern”. Mention why you chose their business in particular. Name one tier rather than listing every option. And end with a specific follow-up date, then keep it.',
         'Keep the letter to one page. Send it by email with a personal subject line, or deliver it in person with your sponsor kit.',

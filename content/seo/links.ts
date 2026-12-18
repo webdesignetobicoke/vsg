@@ -34,12 +34,10 @@ const links: Record<string, Omit<RelatedLink, 'href'>> = {
   // articles
   '/news/hockey-sponsorship-package-examples': { label: 'Sponsorship Package Examples', description: 'Sample tiers and what each one includes.' },
   '/news/hockey-fundraising-ideas': { label: 'Hockey Fundraising Ideas', description: 'Fundraising ideas for teams and associations.' },
-  '/news/what-is-power-skating': { label: 'What Is Power Skating?', description: 'A plain-language guide for hockey parents.' },
   '/news/how-to-get-sponsors-for-a-hockey-team': { label: 'How to Get Sponsors', description: 'A step-by-step guide to landing hockey sponsors.' },
   '/news/minor-hockey-canada-stats': { label: 'Minor Hockey by the Numbers', description: 'Players, rinks and family spending in Canada.' },
   '/news/junior-a-hockey-ontario': { label: 'Junior A Hockey in Ontario', description: 'How Ontario Junior A hockey is organized.' },
   '/news/hockey-sponsorship-letter-template': { label: 'Sponsorship Letter Template', description: 'A letter and proposal outline you can adapt.' },
-  '/news/power-skating-drills': { label: 'Power Skating Drills', description: 'Skating drills for young players.' },
   '/news/hockey-skills-drills': { label: 'Hockey Skills Drills', description: 'Skills drills for U10–U13 players.' },
   '/news/sports-sponsorship-roi': { label: 'Sports Sponsorship ROI', description: 'What hockey sponsors actually get back.' },
 };

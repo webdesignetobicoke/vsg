@@ -195,7 +195,7 @@ const article: ArticleContent = {
     buttonLabel: 'See Skills Training',
     buttonHref: '/hockey-skills-training-toronto',
   },
-  related: related('/hockey-skills-training-toronto', '/morning-skate', '/news/power-skating-drills', '/youth-hockey-development-program'),
+  related: related('/hockey-skills-training-toronto', '/morning-skate', '/u12-u13-hockey-training', '/youth-hockey-development-program'),
 };
 
 export default article;

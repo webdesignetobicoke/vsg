@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Kanit, Rajdhani, Red_Hat_Display } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { MORNING_SKATE_LIVE, location } from '@/content/morningSkate';
+import ConversionTracker from '@/components/ConversionTracker';
 
 const kanit = Kanit({ subsets: ['latin'], weight: ['800', '900'], style: 'italic', display: 'swap' });
 const rajdhani = Rajdhani({ subsets: ['latin'], weight: ['500', '600', '700'], display: 'swap' });
@@ -42,6 +43,29 @@ export default async function ThankYouPage({ searchParams }: { searchParams: { p
 
   return (
     <div className={`${redHat.className} bg-navy-dark text-white min-h-screen`}>
+      {paid ? (
+        // the paid registration – counted once per payment, so refreshing this page doesn't double count
+        <ConversionTracker
+          event="purchase"
+          onceKey={payment.id}
+          params={{
+            transaction_id: payment.id,
+            currency: 'CAD',
+            value: payment.amount_received / 100,
+            items: [
+              {
+                item_id: meta.program_id || 'morning-skate',
+                item_name: `Morning Skate Hockey${meta.age_group ? ` ${meta.age_group}` : ''}`,
+                item_variant: meta.block,
+                price: payment.amount_received / 100,
+                quantity: 1,
+              },
+            ],
+          }}
+        />
+      ) : (
+        <ConversionTracker event="payment_not_confirmed" />
+      )}
       <section className="pt-52 md:pt-64 pb-24 bg-gradient-to-br from-navy-dark via-navy to-navy-dark relative">
         <div className="absolute top-0 left-0 right-0 h-1 bg-orange" />
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">

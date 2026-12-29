@@ -3,6 +3,7 @@ import Script from 'next/script';
 import './globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import AnalyticsEvents from '@/components/AnalyticsEvents';
 
 export const metadata: Metadata = {
   title: 'Villani Sports Group | Aggregated Sponsorship for Canadian Hockey',
@@ -43,6 +44,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           />
         </noscript>
         {/* End Google Tag Manager (noscript) */}
+        <AnalyticsEvents />
         <Navbar />
         <main>{children}</main>
         <Footer />

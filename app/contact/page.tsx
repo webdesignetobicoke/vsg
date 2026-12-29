@@ -1,7 +1,9 @@
 'use client';
 
 // Contact page – lead capture form + process recap
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { track } from '@/lib/analytics';
 
 const nextSteps = [
   { num: 1, title: 'Introductory Discussion', description: 'Confirm strategic alignment, governance fit, and mutual interest.' },
@@ -24,7 +26,14 @@ export default function ContactPage() {
     message: '',
   });
 
+  const router = useRouter();
+  const started = useRef(false);
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    if (!started.current) {
+      started.current = true;
+      track('form_start', { form: 'contact' });
+    }
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
@@ -59,7 +68,13 @@ export default function ContactPage() {
       }
 
       setSubmitted(true);
+      // the lead is counted on the thank-you page (once), using this flag
+      try {
+        sessionStorage.setItem('vsg_lead', form.type);
+      } catch {}
+      router.push('/contact/thank-you');
     } catch (err) {
+      track('form_error', { form: 'contact', error_message: err instanceof Error ? err.message : 'unknown' });
       setError(err instanceof Error ? err.message : 'An error occurred');
       console.error('Error submitting form:', err);
     } finally {

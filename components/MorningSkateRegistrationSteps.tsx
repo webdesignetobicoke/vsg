@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { blockTime, morningSkatePrograms, priceWithHst, formatDay, formatShort, type MorningSkateBlock } from '@/content/morningSkate';
 import MorningSkatePayment from '@/components/MorningSkatePayment';
+import { track } from '@/lib/analytics';
 
 // Step-by-step (carousel style) version of the Morning Skate registration form.
 // One question group per slide, a progress bar, Back / Next buttons, and a review slide before payment.
@@ -48,7 +49,19 @@ export default function MorningSkateRegistrationSteps({ fontClassName, blocks }:
     if (el) setHeight(el.scrollHeight);
   }, [step, form.programId, form.blockId, programBlocks.length, stage]);
 
+  // funnel: which step of the registration form is on screen
+  useEffect(() => {
+    if (stage === 'form') track('morning_skate_step', { step_number: step + 1, step_name: STEPS[step] });
+  }, [step, stage]);
+
   function chooseProgram(id: string) {
+    const p = morningSkatePrograms.find((x) => x.id === id);
+    if (p) {
+      track('select_item', {
+        item_list_name: 'Morning Skate',
+        items: [{ item_id: p.id, item_name: `Morning Skate Hockey ${p.ageGroup}`, price: p.priceCad, quantity: 1 }],
+      });
+    }
     const open = blocks.filter((b) => b.program === id && !b.full && !b.closed);
     setForm((f) => ({ ...f, programId: id, blockId: open.length === 1 ? open[0].id : '' }));
   }
@@ -71,7 +84,16 @@ export default function MorningSkateRegistrationSteps({ fontClassName, blocks }:
     e?.preventDefault();
     if (!currentSlideValid()) return;
     if (step < STEPS.length - 1) go(step + 1);
-    else setStage('payment');
+    else {
+      if (program) {
+        track('begin_checkout', {
+          currency: 'CAD',
+          value: priceWithHst(program.priceCad).total,
+          items: [{ item_id: program.id, item_name: `Morning Skate Hockey ${program.ageGroup}`, item_variant: block?.label, price: program.priceCad, quantity: 1 }],
+        });
+      }
+      setStage('payment');
+    }
   }
 
   const label = (text: string, required = true) => (

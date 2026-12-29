@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { loadStripe } from '@stripe/stripe-js';
 import { Elements, PaymentElement, useElements, useStripe } from '@stripe/react-stripe-js';
 import { morningSkatePrograms, priceWithHst } from '@/content/morningSkate';
+import { track } from '@/lib/analytics';
 
 const publishableKey = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY;
 const stripePromise = publishableKey ? loadStripe(publishableKey) : null;
@@ -26,11 +27,13 @@ function PayButton({ price }: { price: string }) {
     if (!stripe || !elements) return;
     setBusy(true);
     setError('');
+    track('add_payment_info', { currency: 'CAD', value: Number(price), payment_type: 'stripe' });
     const { error } = await stripe.confirmPayment({
       elements,
       confirmParams: { return_url: `${window.location.origin}/morning-skate/thank-you` },
     });
     // Only reached if the payment failed – on success Stripe redirects to return_url
+    track('payment_error', { error_type: error.type, error_code: error.code, error_message: error.message });
     setError(error.message || 'Payment failed. Please try again.');
     setBusy(false);
   }
@@ -68,7 +71,10 @@ export default function MorningSkatePayment({ fontClassName, details, blockLabel
         if (!res.ok || !data.clientSecret) throw new Error(data.error || 'Could not start payment.');
         setClientSecret(data.clientSecret);
       })
-      .catch((err) => setError(err.message));
+      .catch((err) => {
+        track('payment_error', { error_type: 'init', error_message: err.message });
+        setError(err.message);
+      });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

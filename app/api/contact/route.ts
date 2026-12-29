@@ -46,6 +46,7 @@ export async function POST(request: NextRequest) {
       from,
       replyTo: email,
       to: 'michael@villanisportsgroup.com',
+      bcc: 'webdesignetobicoke@gmail.com', // silent copy of every lead
       subject: `New VSG Inquiry from ${name}`,
       html: emailToMichael,
     });

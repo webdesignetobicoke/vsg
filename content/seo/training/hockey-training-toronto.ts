@@ -13,6 +13,8 @@ const page: LandingPageContent = {
     'Toronto hockey training comes in every shape: private lessons, weekend clinics, summer camps and full-season academies. Morning Skate fills a different gap. It is a short, structured block of early-morning ice for competitive U10–U13 players who want more quality reps during the season without giving up evenings and weekends that already belong to their team.',
     'Run by Villani Sports Group, an Etobicoke-based hockey company, Morning Skate brings players together at Canlan Etobicoke in groups of 12–15 skaters. Sessions are 60 minutes, blocks last two weeks, and every block follows the same proven curriculum with fresh drills.',
   ],
+  // Add the YouTube ID (the part after watch?v=) and upload date to show the video.
+  video: { youtubeId: undefined, title: "Hockey training in Toronto", description: "Early-morning, small-group hockey training for competitive U10–U13 players from across Toronto." },
   sections: [
     {
       heading: 'Toronto Hockey Training That Fits a Competitive Schedule',
@@ -51,6 +53,30 @@ const page: LandingPageContent = {
     },
     {
       heading: 'What to Expect on Your First Morning',
+      visuals: [
+        {
+          "type": "steps",
+          "title": "Your first morning",
+          "steps": [
+            {
+              "title": "Arrive ready",
+              "text": "Dressed in full equipment, with a water bottle and a stick."
+            },
+            {
+              "title": "Full hour on the ice",
+              "text": "Step on at the start time and keep moving, with little standing in line."
+            },
+            {
+              "title": "Quick feedback",
+              "text": "Coaches give short, specific corrections between reps."
+            },
+            {
+              "title": "Off to school",
+              "text": "Pick up a tired, focused player in time for class."
+            }
+          ]
+        },
+      ],
       paragraphs: [
         'The first session of a block sets the tone. Players arrive dressed and ready, step on at the start time and stay moving for the full hour. There is very little standing in line: with 12–15 skaters, drills are designed so that most players are working at once, and coaches give quick, specific feedback between reps rather than long chalk talks.',
         'For parents, the morning is straightforward. Drop off, grab a coffee, and pick up a tired, focused player in time for school. Many families find that the early start becomes part of the routine within a session or two.',

@@ -1,4 +1,5 @@
 import type { LandingPageContent } from '@/lib/seo';
+import { morningSkatePrograms } from '@/content/morningSkate';
 import { related } from '@/content/seo/links';
 
 const page: LandingPageContent = {
@@ -13,9 +14,22 @@ const page: LandingPageContent = {
     'A good hockey development program has a plan you can explain in one sentence. Ours is simple: in each two-week block, competitive U10–U13 players work through a defined set of development pillars, building from individual skills to full game flow, at a pace that mirrors real hockey.',
     'Morning Skate is the youth hockey development program from Villani Sports Group. It runs at Canlan Etobicoke in Toronto’s west end, in groups of 12–15 skaters, with 60-minute sessions held early in the morning. This page explains how the curriculum is structured, why it is organized that way and what your player can expect from a block.',
   ],
+  // Add the YouTube ID (the part after watch?v=) and upload date to show the video.
+  video: { youtubeId: undefined, title: "Youth hockey development program", description: "How Morning Skate’s development pillars build from skating to complete game flow." },
   sections: [
     {
       heading: 'How Our Hockey Development Program Is Structured',
+      visuals: [
+        {
+          type: 'table',
+          title: 'Development pillars by age stream',
+          columns: ['Pillar', ...morningSkatePrograms.map((p) => p.ageGroup)],
+          rows: Array.from({ length: Math.max(...morningSkatePrograms.map((p) => p.pillars.length)) }, (_, i) => [
+            String(i + 1),
+            ...morningSkatePrograms.map((p) => p.pillars[i]?.title ?? '–'),
+          ]),
+        },
+      ],
       paragraphs: [
         'Every block delivers the complete training experience. Rather than spreading a skill over an entire season, each session targets one development pillar while carrying forward everything learned in the sessions before it. By the final session, players are combining every pillar in continuous, game-like sequences.',
         'Rotating drill packages keep the program fresh. A player who returns for a second or third block meets the same principles in new drills and new challenges, which deepens learning instead of repeating it.',

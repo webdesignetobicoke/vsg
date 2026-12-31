@@ -1,4 +1,5 @@
 import type { LandingPageContent } from '@/lib/seo';
+import { morningSkatePrograms } from '@/content/morningSkate';
 import { related } from '@/content/seo/links';
 
 const page: LandingPageContent = {
@@ -13,6 +14,8 @@ const page: LandingPageContent = {
     'U10 hockey training has a big job. Ages nine and ten are when skating mechanics, puck control and basic reads become habits, good or bad, that players carry for years. Morning Skate gives competitive U10 and U11 players a focused, two-week block of small-group ice to build those habits the right way.',
     'Each U10/U11 block includes four 60-minute sessions on Monday and Wednesday mornings at Canlan Etobicoke. Groups have 12–15 skaters, all playing at the Select, A, AA or AAA level, and each session centres on one of four development pillars.',
   ],
+  // Add the YouTube ID (the part after watch?v=) and upload date to show the video.
+  video: { youtubeId: undefined, title: "U10 and U11 hockey training", description: "Four development pillars for U10/U11 players, in early-morning sessions at Canlan Etobicoke." },
   sections: [
     {
       heading: 'U10 Hockey Training Built on Four Pillars',
@@ -52,6 +55,15 @@ const page: LandingPageContent = {
     },
     {
       heading: 'Where and When',
+      visuals: [
+        {
+          type: 'table',
+          title: 'Morning Skate schedule and pricing',
+          columns: ['Age group', 'Days', 'Time', 'Sessions per block', 'Price per block'],
+          rows: morningSkatePrograms.map((p) => [p.ageGroup, p.trainingDays, p.sessionTime, String(p.sessions), `$${p.priceCad.toFixed(2)} + HST`]),
+          note: '60-minute sessions at Canlan Etobicoke, 1120 Martin Grove Road. Groups of 12–15 Select, A, AA and AAA skaters.',
+        },
+      ],
       paragraphs: [
         'Sessions take place at Canlan Etobicoke (the CWENCH Centre), 1120 Martin Grove Road, Etobicoke. The rink is easy to reach from across Etobicoke and from neighbouring parts of Toronto and Mississauga.',
         'Current block dates, times, availability and pricing are shown on the Morning Skate page and in the panel on this page. When a block is marked “registration opens soon”, you can see the dates early and plan ahead.',

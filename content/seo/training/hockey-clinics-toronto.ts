@@ -13,6 +13,8 @@ const page: LandingPageContent = {
     'Parents searching for ice hockey lessons in Toronto usually find two options: a one-day clinic that is fun but hard to build on, or a season-long commitment that does not fit a busy rep schedule. Morning Skate sits in between. Each block is a short series of small-group lessons over two weeks, with a clear curriculum that builds from the first session to the last.',
     'Run by Villani Sports Group at Canlan Etobicoke, Morning Skate is for competitive U10–U13 players at the Select, A, AA and AAA levels. Groups have 12–15 skaters, sessions last 60 minutes and every block can be booked on its own.',
   ],
+  // Add the YouTube ID (the part after watch?v=) and upload date to show the video.
+  video: { youtubeId: undefined, title: "Hockey clinics and lessons in Toronto", description: "How small-group training blocks compare with one-day hockey clinics." },
   sections: [
     {
       heading: 'Ice Hockey Lessons That Build Week to Week',
@@ -23,6 +25,44 @@ const page: LandingPageContent = {
     },
     {
       heading: 'Hockey Clinics vs Small-Group Blocks',
+      visuals: [
+        {
+          "type": "table",
+          "title": "One-day clinic vs a Morning Skate block",
+          "columns": [
+            "",
+            "One-day clinic",
+            "Morning Skate block"
+          ],
+          "rows": [
+            [
+              "Format",
+              "A single session or day",
+              "A two-week block of 4 or 6 sessions"
+            ],
+            [
+              "Curriculum",
+              "One day of drills",
+              "A defined progression across the block"
+            ],
+            [
+              "Rink and time",
+              "Varies",
+              "Same rink and time slot every session"
+            ],
+            [
+              "Group size",
+              "Varies",
+              "12–15 skaters"
+            ],
+            [
+              "Commitment",
+              "One day",
+              "One block at a time, no full season"
+            ]
+          ]
+        },
+      ],
       paragraphs: [
         'Hockey clinics in Toronto are a great way to try something new or spend a holiday on the ice. If you are looking for development during the season, consider what a block offers instead.',
       ],

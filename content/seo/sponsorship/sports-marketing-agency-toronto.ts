@@ -13,12 +13,14 @@ const page: LandingPageContent = {
     'Most sports marketing agencies cover everything: pro teams, events, athletes, content and media. Villani Sports Group does one thing. We are a Toronto-based sports marketing agency focused entirely on hockey sponsorship, connecting brands with Junior A leagues and large minor hockey associations through centralized, sponsor-ready platforms.',
     'That focus shapes everything we do. We work on both sides of the deal, helping hockey organizations package and sell their sponsorship, and helping brands invest in hockey with the protection, consistency and reporting they expect from any serious partnership.',
   ],
+  // Add the YouTube ID (the part after watch?v=) and upload date to show the video.
+  video: { youtubeId: undefined, title: "Sports marketing agency in Toronto", description: "How VSG works with hockey organizations and brands across the GTA." },
   sections: [
     {
       heading: 'A Sports Marketing Agency Built for Hockey',
       paragraphs: [
         'Hockey has a structure most agencies never see up close: volunteer boards, association governance, competitive tiers, rink schedules and a calendar that runs from tryouts to playoffs. Understanding that structure is the difference between a sponsorship that works and one that frustrates everyone involved.',
-        'VSG was founded by Michael Villani, who combines large-scale commercial partnership experience with lifelong involvement in Canadian hockey. He previously served as National Sales Director at Carlsberg Group, played junior hockey with the Brooks Bandits and the Huntsville Wildcats, and coaches minor hockey today.',
+        'VSG is led by people who combine large-scale commercial partnership experience, including national sales leadership at a major consumer brand, with lifelong involvement in Canadian hockey, from playing junior hockey to coaching minor hockey today.',
       ],
     },
     {
@@ -59,6 +61,34 @@ const page: LandingPageContent = {
     },
     {
       heading: 'What Working with VSG Looks Like',
+      visuals: [
+        {
+          "type": "steps",
+          "title": "For hockey organizations",
+          "steps": [
+            {
+              "title": "Introductory discussion",
+              "text": "Confirm fit."
+            },
+            {
+              "title": "Review",
+              "text": "Your structure, commercial authority and platform scope."
+            },
+            {
+              "title": "Design",
+              "text": "Sponsorship categories, exclusivity rules and a first-year commercial framework."
+            },
+            {
+              "title": "Formalize",
+              "text": "Sign the partnership."
+            },
+            {
+              "title": "Outreach",
+              "text": "Founder-led outreach to sponsors begins."
+            }
+          ]
+        },
+      ],
       paragraphs: [
         'For a hockey organization, the process starts with an introductory discussion to confirm fit, followed by a review of your structure, commercial authority and platform scope. Together we design your sponsorship categories, exclusivity rules and first-year commercial framework, then formalize the partnership and begin founder-led outreach to sponsors.',
         'For a brand, it starts with your goals. We listen first, then recommend the platforms, categories and tiers that fit, and walk you through rights, activation and reporting before anything is signed.',
@@ -80,8 +110,8 @@ const page: LandingPageContent = {
       answer: 'VSG is based in Etobicoke, Toronto, and serves Toronto, the GTA and partners across Ontario.',
     },
     {
-      question: 'Who leads VSG?',
-      answer: 'VSG was founded by Michael Villani, a former National Sales Director at Carlsberg Group with lifelong involvement in Canadian hockey.',
+      question: 'Who will we work with at VSG?',
+      answer: 'A small, senior team with large-scale commercial partnership experience and lifelong involvement in Canadian hockey, from the first conversation to the renewal.',
     },
   ],
   cta: {

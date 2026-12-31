@@ -13,6 +13,8 @@ const page: LandingPageContent = {
     'U13 hockey training needs to match a faster game. By U12 and U13, players are bigger, quicker and more tactical, and the gap between a good decision and a turnover is a fraction of a second. Morning Skate gives competitive U12 and U13 players six focused sessions in two weeks to sharpen the skills and reads that matter at that speed.',
     'Sessions run on Monday, Wednesday and Thursday mornings at Canlan Etobicoke. Groups are capped at 12–15 skaters, and every player plays at the Select, A, AA or AAA level.',
   ],
+  // Add the YouTube ID (the part after watch?v=) and upload date to show the video.
+  video: { youtubeId: undefined, title: "U12 and U13 hockey training", description: "Six development pillars for U12/U13 players, from skating at tempo to complete game flow." },
   sections: [
     {
       heading: 'U13 Hockey Training Across Six Pillars',
@@ -53,6 +55,26 @@ const page: LandingPageContent = {
     },
     {
       heading: 'How Six Sessions Fit Together',
+      visuals: [
+        {
+          "type": "steps",
+          "title": "How a six-session block builds",
+          "steps": [
+            {
+              "title": "Early sessions",
+              "text": "Re-establish clean skating and puck skills at a high tempo."
+            },
+            {
+              "title": "Middle sessions",
+              "text": "Attack: regroups, zone entries and odd-man rushes."
+            },
+            {
+              "title": "Final sessions",
+              "text": "Add pressure and bring everything together in continuous, game-like sequences."
+            }
+          ]
+        },
+      ],
       paragraphs: [
         'The six sessions are designed as one piece. Early sessions re-establish clean skating and puck skills at a high tempo, because even strong U13 players benefit from sharpening the basics. The middle sessions focus on attacking: regroups, entries and odd-man rushes. The final sessions add pressure and bring everything together in continuous, game-like sequences.',
         // TODO: add your policy on missed sessions (make-ups, credits or none).

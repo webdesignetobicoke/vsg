@@ -13,6 +13,8 @@ const page: LandingPageContent = {
     'Hockey sponsorship in Toronto has always been local, personal and fragmented. A business sponsors the team their customer’s child plays on, a bank branch buys a jersey crest, a restaurant puts up a banner. Each deal helps, but none of them adds up to a program a serious brand can plan, measure and grow.',
     'Villani Sports Group, based in Etobicoke, brings Toronto hockey sponsorship together. We work with Junior A leagues and large minor hockey associations to package their sponsorship into centralized, sponsor-ready platforms with standard pricing and protected categories. Brands get reach across many teams through one partner.',
   ],
+  // Add the YouTube ID (the part after watch?v=) and upload date to show the video.
+  video: { youtubeId: undefined, title: "Hockey sponsorship in Toronto", description: "How Toronto brands sponsor minor and junior hockey through a central platform." },
   sections: [
     {
       heading: 'Hockey Sponsorship Opportunities Across the City',
@@ -24,6 +26,39 @@ const page: LandingPageContent = {
     },
     {
       heading: 'What Sports Sponsorship Looks Like with VSG',
+      visuals: [
+        {
+          "type": "table",
+          "title": "Team-by-team sponsorship vs a VSG platform",
+          "columns": [
+            "",
+            "Team by team",
+            "VSG platform"
+          ],
+          "rows": [
+            [
+              "Who sells",
+              "Volunteers, one team at a time",
+              "One central, professional team"
+            ],
+            [
+              "Pricing",
+              "Varies from team to team",
+              "One rate card"
+            ],
+            [
+              "Categories",
+              "Rarely protected",
+              "One sponsor per category"
+            ],
+            [
+              "Reporting",
+              "Usually none",
+              "Standardized reporting"
+            ]
+          ]
+        },
+      ],
       paragraphs: [
         'Sports sponsorship works best when the rules are clear. Every VSG platform is built on the same foundations, whether it covers a group of Toronto minor hockey associations or a province-wide Junior A league.',
       ],
@@ -54,7 +89,7 @@ const page: LandingPageContent = {
     {
       heading: 'Who Is Behind VSG',
       paragraphs: [
-        'VSG was founded by Michael Villani, whose background combines large-scale commercial partnerships with lifelong involvement in Canadian hockey. Before founding VSG, he was National Sales Director at Carlsberg Group and worked on partnerships with properties including the Canadian Hockey League, the Ontario Hockey League, the Memorial Cup, Toronto FC and Canada Soccer.',
+        'VSG is led by a small, senior team whose background combines large-scale commercial partnerships with lifelong involvement in Canadian hockey. That experience includes national sales leadership at a major consumer brand and partnership work with properties including the Canadian Hockey League, the Ontario Hockey League, the Memorial Cup, Toronto FC and Canada Soccer.',
         'That experience shapes how we sell: founder-led outreach to decision-makers, a focus on fewer and higher-quality partners, and sales windows aligned with the hockey calendar.',
       ],
     },

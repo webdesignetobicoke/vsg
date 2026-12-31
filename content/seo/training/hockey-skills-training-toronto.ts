@@ -1,4 +1,5 @@
 import type { LandingPageContent } from '@/lib/seo';
+import { morningSkatePrograms } from '@/content/morningSkate';
 import { related } from '@/content/seo/links';
 
 const page: LandingPageContent = {
@@ -13,6 +14,8 @@ const page: LandingPageContent = {
     'Hockey skills training is most useful when the skills survive contact with a real game. A player who can stickhandle through pylons but loses the puck the moment a defender closes in has a skill that has not yet transferred. Morning Skate is built to close that gap for competitive U10–U13 players in Toronto and Etobicoke.',
     'Sessions run at Canlan Etobicoke in small groups of 12–15 skaters. Over a two-week block, players train their hockey skills in continuous movement, adding speed, decisions and pressure until the skills hold up in game-like situations.',
   ],
+  // Add the YouTube ID (the part after watch?v=) and upload date to show the video.
+  video: { youtubeId: undefined, title: "Hockey skills training in Toronto", description: "Game-speed hockey skills training: skating, puck handling, passing, shooting and battles." },
   sections: [
     {
       heading: 'The Hockey Skills We Train',
@@ -36,6 +39,17 @@ const page: LandingPageContent = {
     },
     {
       heading: 'Skills Development for Different Ages',
+      visuals: [
+        {
+          type: 'table',
+          title: 'Development pillars by age stream',
+          columns: ['Pillar', ...morningSkatePrograms.map((p) => p.ageGroup)],
+          rows: Array.from({ length: Math.max(...morningSkatePrograms.map((p) => p.pillars.length)) }, (_, i) => [
+            String(i + 1),
+            ...morningSkatePrograms.map((p) => p.pillars[i]?.title ?? '–'),
+          ]),
+        },
+      ],
       paragraphs: [
         'U10 and U11 players are at an age where movement skills set the ceiling for everything else. Their four-session block focuses heavily on flow, edges and puck control, then builds to transitions, odd-man situations and compete drills.',
         'U12 and U13 players train in a six-session block. The extra sessions give room to work separately on offensive execution, odd-man play and pressure situations before bringing everything together in complete game-flow sequences.',

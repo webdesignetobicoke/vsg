@@ -13,6 +13,8 @@ const page: LandingPageContent = {
     'Junior A hockey sponsorship offers something rare: committed local fan bases in communities across Ontario, players on the path to university and professional hockey, and game nights that bring families, alumni and businesses together. For brands, it is a way to become part of the fabric of dozens of communities at once.',
     'Villani Sports Group packages Junior A sponsorship at the league level. Instead of approaching teams one by one, sponsors buy into a platform with defined categories, standard pricing and consistent delivery across every participating team.',
   ],
+  // Add the YouTube ID (the part after watch?v=) and upload date to show the video.
+  video: { youtubeId: undefined, title: "Junior A hockey sponsorship", description: "How league-wide Junior A sponsorship works with VSG." },
   sections: [
     {
       heading: 'Why Junior A Hockey Sponsorship Stands Out',
@@ -39,12 +41,40 @@ const page: LandingPageContent = {
       heading: 'Our Work in Ontario Junior Hockey',
       paragraphs: [
         'In 2026, the Greater Ontario Hockey League (GOHL) announced a partnership with Villani Sports Group to help expand its sponsorships and commercial partnerships. That partnership is an example of the league-level model in action: one commercial authority working across member teams.',
-        'VSG founder Michael Villani played junior hockey himself, with the Brooks Bandits of the AJHL and the Huntsville Wildcats, and later worked on commercial partnerships with the Canadian Hockey League, the Ontario Hockey League and the Memorial Cup.',
+        'The VSG team knows junior hockey from the inside, from playing in Canadian junior leagues to commercial partnership work with the Canadian Hockey League, the Ontario Hockey League and the Memorial Cup.',
       ],
       // TODO: confirm how to describe the GOHL (league tier/classification) and list any other junior leagues VSG currently represents.
     },
     {
       heading: 'What Junior A Leagues Keep',
+      visuals: [
+        {
+          "type": "table",
+          "title": "Who does what",
+          "columns": [
+            "VSG handles",
+            "Your organization keeps"
+          ],
+          "rows": [
+            [
+              "Sponsorship strategy and sales",
+              "Hockey operations, rules and governance"
+            ],
+            [
+              "Pricing and category governance",
+              "Scheduling, competition and discipline"
+            ],
+            [
+              "Contracting and renewals",
+              "Team, league and association branding"
+            ],
+            [
+              "Reporting and sponsor servicing",
+              "Community, member and stakeholder relationships"
+            ]
+          ]
+        },
+      ],
       paragraphs: [
         'Centralizing sponsorship does not mean handing over the league. Leagues and teams keep hockey operations, rules, scheduling, discipline, branding and identity, as well as their community, member and stakeholder relationships. VSG manages sponsorship strategy, pricing, category governance, contracting, renewals and reporting.',
         'For teams, the benefit is focus. General managers and volunteers can concentrate on recruiting, player development and the fan experience, while the league’s sponsorship program is sold and serviced professionally.',

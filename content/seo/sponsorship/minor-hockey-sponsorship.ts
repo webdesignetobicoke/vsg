@@ -13,6 +13,8 @@ const page: LandingPageContent = {
     'Youth sports sponsorship lets a brand become part of family life in a way few channels can. In minor hockey, that life is busy: early practices, weekend games, tournaments, fundraisers and long hours at the rink. Parents notice who shows up for their kids, and they remember.',
     'Villani Sports Group packages minor hockey sponsorship across large associations in Toronto and the GTA. Instead of sponsoring one team at a time, brands sponsor at the association level, with categories, pricing and exclusivity set once and delivered consistently across every team.',
   ],
+  // Add the YouTube ID (the part after watch?v=) and upload date to show the video.
+  video: { youtubeId: undefined, title: "Minor hockey sponsorship", description: "How association-wide minor hockey sponsorship works for brands and families." },
   sections: [
     {
       heading: 'Why Youth Sports Sponsorship in Hockey Works',
@@ -36,6 +38,39 @@ const page: LandingPageContent = {
     },
     {
       heading: 'Youth Hockey Team Sponsorship vs Association Programs',
+      visuals: [
+        {
+          "type": "table",
+          "title": "One team vs an association-wide program",
+          "columns": [
+            "",
+            "One team",
+            "Association-wide program"
+          ],
+          "rows": [
+            [
+              "Reach",
+              "One roster",
+              "Dozens of teams and hundreds of families"
+            ],
+            [
+              "Relationships to manage",
+              "One per team",
+              "One"
+            ],
+            [
+              "Activation",
+              "A single roster",
+              "Every team in the association"
+            ],
+            [
+              "Who sells",
+              "Team volunteers",
+              "A central program, not volunteers"
+            ]
+          ]
+        },
+      ],
       paragraphs: [
         'Youth hockey team sponsorship still has its place, especially for small local businesses with a personal connection to a team. But for brands that want reach across a community, an association-wide program offers far more for the same effort: dozens of teams, hundreds of families and a single relationship to manage.',
         'There is also more room for meaningful activation at association scale. A family offer, a community event or a player-development initiative can reach every team in the association, rather than a single roster.',

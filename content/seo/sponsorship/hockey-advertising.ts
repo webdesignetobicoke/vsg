@@ -13,6 +13,8 @@ const page: LandingPageContent = {
     'Hockey advertising works because hockey families keep coming back. A competitive player in Toronto can be at the rink several times a week from September to spring, and a parent is usually there too: in the stands, in the lobby, in the parking lot. Few audiences offer that kind of repeated, in-person attention.',
     'Villani Sports Group helps brands turn that attention into structured advertising and sponsorship across hockey leagues and associations in Toronto and the GTA. Instead of buying space team by team, you work with one partner, under one contract, with one standard of delivery.',
   ],
+  // Add the YouTube ID (the part after watch?v=) and upload date to show the video.
+  video: { youtubeId: undefined, title: "Hockey advertising in the GTA", description: "How brands reach hockey families through arena advertising and sponsorship." },
   sections: [
     {
       heading: 'Who You Reach with Hockey Advertising',
@@ -31,6 +33,35 @@ const page: LandingPageContent = {
     },
     {
       heading: 'Advertising vs Sponsorship',
+      visuals: [
+        {
+          "type": "table",
+          "title": "Advertising vs sponsorship",
+          "columns": [
+            "",
+            "Advertising",
+            "Sponsorship"
+          ],
+          "rows": [
+            [
+              "What you buy",
+              "Space",
+              "Association"
+            ],
+            [
+              "What it builds",
+              "Awareness",
+              "Trust with parents"
+            ],
+            [
+              "How long it shows up",
+              "Where and when the placement runs",
+              "All season, as part of the community"
+            ]
+          ],
+          "note": "VSG packages combine both: visibility, category exclusivity and activation, with standardized reporting."
+        },
+      ],
       paragraphs: [
         'Traditional advertising buys space. Sponsorship buys association. The most effective hockey programs combine the two: visible placements that build awareness, plus a recognized role in the community that builds trust with parents.',
         'VSG packages are designed to deliver both. Each package combines visibility with category exclusivity and activation opportunities, and every program is backed by standardized reporting so you can see what was delivered.',

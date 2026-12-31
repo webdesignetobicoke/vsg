@@ -19,6 +19,28 @@ const pages: { path: string; changeFrequency: 'weekly' | 'monthly' | 'yearly'; p
   { path: '/morning-skate', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/news', changeFrequency: 'weekly', priority: 0.7 },
   { path: '/contact', changeFrequency: 'yearly', priority: 0.6 },
+  // Hockey training landing pages
+  { path: '/hockey-training-etobicoke', changeFrequency: 'monthly', priority: 0.7 },
+  { path: '/hockey-training-toronto', changeFrequency: 'monthly', priority: 0.7 },
+  { path: '/hockey-training-mississauga', changeFrequency: 'monthly', priority: 0.7 },
+  { path: '/hockey-skills-training-toronto', changeFrequency: 'monthly', priority: 0.7 },
+  { path: '/hockey-clinics-toronto', changeFrequency: 'monthly', priority: 0.7 },
+  { path: '/aaa-hockey-training', changeFrequency: 'monthly', priority: 0.7 },
+  { path: '/u10-u11-hockey-training', changeFrequency: 'monthly', priority: 0.7 },
+  { path: '/u12-u13-hockey-training', changeFrequency: 'monthly', priority: 0.7 },
+  { path: '/youth-hockey-development-program', changeFrequency: 'monthly', priority: 0.7 },
+  // Hockey sponsorship landing pages
+  { path: '/hockey-sponsorship-etobicoke', changeFrequency: 'monthly', priority: 0.7 },
+  { path: '/hockey-sponsorship-toronto', changeFrequency: 'monthly', priority: 0.7 },
+  { path: '/hockey-sponsorship-packages', changeFrequency: 'monthly', priority: 0.7 },
+  { path: '/corporate-hockey-sponsorship', changeFrequency: 'monthly', priority: 0.7 },
+  { path: '/hockey-advertising', changeFrequency: 'monthly', priority: 0.7 },
+  { path: '/rink-board-advertising', changeFrequency: 'monthly', priority: 0.7 },
+  { path: '/sponsor-a-hockey-team', changeFrequency: 'monthly', priority: 0.7 },
+  { path: '/minor-hockey-sponsorship', changeFrequency: 'monthly', priority: 0.7 },
+  { path: '/junior-a-hockey-sponsorship', changeFrequency: 'monthly', priority: 0.7 },
+  { path: '/sponsorship-for-hockey-associations', changeFrequency: 'monthly', priority: 0.7 },
+  { path: '/sports-marketing-agency-toronto', changeFrequency: 'monthly', priority: 0.7 },
 ]
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

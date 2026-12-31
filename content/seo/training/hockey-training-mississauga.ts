@@ -1,4 +1,5 @@
 import type { LandingPageContent } from '@/lib/seo';
+import { morningSkatePrograms } from '@/content/morningSkate';
 import { related } from '@/content/seo/links';
 
 const page: LandingPageContent = {
@@ -13,6 +14,8 @@ const page: LandingPageContent = {
     'Hockey training Mississauga families can fit in before school, in a small group, with a clear curriculum, is harder to find than it should be. Morning Skate runs just across the city line at Canlan Etobicoke, which makes it a practical option for Mississauga families with competitive U10–U13 players.',
     'We are upfront about the location: Morning Skate is not held in Mississauga. Our rink is in north Etobicoke, at 1120 Martin Grove Road. For many families in the east and north of Mississauga, the drive is comparable to crossing their own city at rush hour, and at the early hours we train, traffic is usually lighter.',
   ],
+  // Add the YouTube ID (the part after watch?v=) and upload date to show the video.
+  video: { youtubeId: undefined, title: "Hockey training for Mississauga players", description: "Early-morning hockey training at Canlan Etobicoke, a short drive from Mississauga." },
   sections: [
     {
       heading: 'Hockey Training Mississauga Players Can Reach Before School',
@@ -32,6 +35,15 @@ const page: LandingPageContent = {
     },
     {
       heading: 'Hockey Training Near Me: What the Program Includes',
+      visuals: [
+        {
+          type: 'table',
+          title: 'Morning Skate schedule and pricing',
+          columns: ['Age group', 'Days', 'Time', 'Sessions per block', 'Price per block'],
+          rows: morningSkatePrograms.map((p) => [p.ageGroup, p.trainingDays, p.sessionTime, String(p.sessions), `$${p.priceCad.toFixed(2)} + HST`]),
+          note: '60-minute sessions at Canlan Etobicoke, 1120 Martin Grove Road. Groups of 12–15 Select, A, AA and AAA skaters.',
+        },
+      ],
       paragraphs: [
         'Whether you live in Etobicoke or Mississauga, the program is the same. Competitive U10–U13 players train in groups of 12–15 skaters through 60-minute, high-tempo sessions built on clear development pillars.',
       ],

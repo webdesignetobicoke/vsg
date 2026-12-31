@@ -3,7 +3,8 @@ import Link from 'next/link';
 import CtaBanner from '@/components/CtaBanner';
 import JsonLd from '@/components/seo/JsonLd';
 import { FaqList, Paragraphs, RelatedPages, SectionBody } from '@/components/seo/ContentBlocks';
-import { articleSchema, breadcrumbSchema, faqSchema, SITE_NAME, type ArticleContent } from '@/lib/seo';
+import { articleSchema, breadcrumbSchema, faqSchema, videoSchema, SITE_NAME, type ArticleContent } from '@/lib/seo';
+import { VideoEmbed } from '@/components/seo/Visuals';
 
 function formatDate(date: string) {
   return new Date(`${date}T12:00:00`).toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
@@ -21,6 +22,7 @@ export default function SeoArticle({ article }: { article: ArticleContent }) {
           ]),
           articleSchema(article),
           faqSchema(article.faqs),
+          videoSchema(article.video, article.path),
         ]}
       />
 
@@ -42,6 +44,7 @@ export default function SeoArticle({ article }: { article: ArticleContent }) {
             <p className="text-2xl font-display font-semibold text-navy leading-snug mb-8">{article.summary}</p>
             <div className="space-y-6">
               <Paragraphs items={article.intro} />
+              <VideoEmbed video={article.video} />
               {article.sections.map((section) => (
                 <div key={section.heading} className="space-y-6">
                   <h2 className="font-display font-bold text-3xl text-navy pt-4">{section.heading}</h2>
